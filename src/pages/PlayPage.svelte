@@ -13,6 +13,11 @@
   // svelte-ignore state_referenced_locally
   let link = $state(initialLink);
   let settings = $state({ ...DEFAULT_SETTINGS });
+
+  /** Back to the setup screen, abandoning any game in progress. Link and toggles are kept. */
+  export function showSetup() {
+    screen = { name: 'setup' };
+  }
 </script>
 
 {#if screen.name === 'setup'}
@@ -20,5 +25,5 @@
 {:else if screen.name === 'game'}
   <GameScreen session={screen.session} onFinish={(session) => (screen = { name: 'final', session })} />
 {:else}
-  <FinalScreen session={screen.session} onPlayAgain={() => (screen = { name: 'setup' })} />
+  <FinalScreen session={screen.session} onPlayAgain={showSetup} />
 {/if}

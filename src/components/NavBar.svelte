@@ -2,12 +2,13 @@
   import ThemeToggle from './ThemeToggle.svelte';
   import { PAGES, pageHref, type Page } from '../lib/routing';
 
-  let { current }: { current: Page } = $props();
+  /** onHome: the title was clicked; it also navigates to the Play page. */
+  let { current, onHome }: { current: Page; onHome: () => void } = $props();
 </script>
 
 <header>
   <nav>
-    <a class="brand" href={pageHref('play')}>
+    <a class="brand" href={pageHref('play')} onclick={onHome}>
       <img src="./favicon.svg" alt="" width="28" height="28" />
       Guess the Key
     </a>

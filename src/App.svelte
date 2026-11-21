@@ -8,9 +8,11 @@
 
   // Read once at startup: a shared game link pre-fills the link box.
   const initialLink = route.params.get(LINK_PARAM) ?? '';
+
+  let playPage: PlayPage;
 </script>
 
-<NavBar current={route.page} />
+<NavBar current={route.page} onHome={() => playPage.showSetup()} />
 
 <main>
   <!--
@@ -18,7 +20,7 @@
     progress (including its audio) and the link box survive tab switches.
   -->
   <div hidden={route.page !== 'play'}>
-    <PlayPage {initialLink} />
+    <PlayPage bind:this={playPage} {initialLink} />
   </div>
   {#if route.page === 'about'}
     <AboutPage />
