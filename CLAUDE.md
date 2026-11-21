@@ -52,5 +52,6 @@ Notes from Claude:
 * The Deezer API is called via JSONP, because it doesn't allow cross-origin fetch requests. Preview MP3s can be fetched directly. If Deezer ever drops JSONP, ask Jonathan before adding a proxy.
 * Deezer preview URLs expire after roughly 15 minutes, so each track's details are fetched right before it plays.
 * Switching to another tab (e.g. About) keeps the Play tab running in the background: a game in progress keeps playing, and the link box keeps its contents.
+* A light/dark toggle in the nav bar defaults to the system setting. Picking a theme saves it in the browser; picking the system's own theme clears the saved choice.
 
 See README.md for commands, project structure and how the app works.

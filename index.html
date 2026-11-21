@@ -6,6 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Ear training game: guess the musical key of songs from Deezer." />
     <title>Key Guesser</title>
+    <script>
+      // Apply the saved or system theme before first paint, to avoid a flash of the
+      // wrong theme. The key must match THEME_STORAGE_KEY in src/lib/ui/theme.svelte.ts.
+      try {
+        var saved = localStorage.getItem('key-guesser-theme');
+        document.documentElement.dataset.theme =
+          saved === 'light' || saved === 'dark' ? saved
+          : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="app"></div>

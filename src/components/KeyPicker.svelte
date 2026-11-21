@@ -82,7 +82,7 @@
 
   /* Accidentals echo the black keys of a piano */
   .key.black {
-    background: var(--bg);
+    background: var(--surface-sunken);
   }
 
   .key:hover:not(:disabled) {

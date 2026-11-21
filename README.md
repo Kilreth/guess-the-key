@@ -27,7 +27,9 @@ Asset paths are relative and routing uses the URL hash, so no server configurati
 - **Jonathan's picks:** edit `src/data/picks.json`. Each entry has a `name`, an optional
   `description`, and a full deezer.com album, playlist or track `link`.
 - **About page:** edit `src/pages/AboutPage.svelte`.
-- **Colors and fonts:** the design tokens are at the top of `src/app.css`.
+- **Colors and fonts:** the design tokens are at the top of `src/app.css`, with one set of
+  colors for dark mode and one for light mode. Components use only these variables, so a
+  new color needs adding to both sets.
 
 ## Project structure
 
@@ -50,6 +52,7 @@ src/
     game/                 Session state, scoring, setting labels (no UI code)
     routing.ts            Hash routes and shareable game links
     ui/toasts.svelte.ts   Popup notifications
+    ui/theme.svelte.ts    Light/dark theme (follows the system until the user picks one)
   data/picks.json         Jonathan's picks
 ```
 

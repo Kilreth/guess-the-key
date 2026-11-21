@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ThemeToggle from './ThemeToggle.svelte';
   import { PAGES, pageHref, type Page } from '../lib/routing';
 
   let { current }: { current: Page } = $props();
@@ -10,20 +11,23 @@
       <img src="./favicon.svg" alt="" width="28" height="28" />
       Key Guesser
     </a>
-    <ul>
-      {#each PAGES as { page, label } (page)}
-        <li>
-          <a href={pageHref(page)} aria-current={current === page ? 'page' : undefined}>{label}</a>
-        </li>
-      {/each}
-    </ul>
+    <div class="end">
+      <ul>
+        {#each PAGES as { page, label } (page)}
+          <li>
+            <a href={pageHref(page)} aria-current={current === page ? 'page' : undefined}>{label}</a>
+          </li>
+        {/each}
+      </ul>
+      <ThemeToggle />
+    </div>
   </nav>
 </header>
 
 <style>
   header {
     border-bottom: 1px solid var(--border);
-    background: rgb(15 17 23 / 0.85);
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
     backdrop-filter: blur(8px);
     position: sticky;
     top: 0;
@@ -47,6 +51,12 @@
     font-size: 1.1rem;
     color: var(--text);
     text-decoration: none;
+  }
+
+  .end {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
   }
 
   ul {

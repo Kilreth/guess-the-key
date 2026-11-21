@@ -1,9 +1,16 @@
-/* Global design tokens and base styles. Component styles live in each .svelte file. */
+/*
+ * Global design tokens and base styles. Component styles live in each .svelte file.
+ * Colors come in a dark and a light set; lib/ui/theme.svelte.ts picks one by setting
+ * data-theme on <html>. Components should only use these variables, never raw colors.
+ */
 
-:root {
+:root,
+:root[data-theme='dark'] {
   --bg: #0f1117;
   --surface: #181b24;
   --surface-raised: #222632;
+  /* Background of the sharp/flat keys in the key picker, like a piano's black keys */
+  --surface-sunken: #0f1117;
   --border: #2e3342;
   --text: #eef0f5;
   --text-muted: #9aa1b4;
@@ -13,17 +20,41 @@
   --success: #3ccf91;
   --danger: #ff6b6b;
   --warning: #ffc062;
+  --toggle-off: #2e3342;
+  --toggle-thumb: #eef0f5;
+  --shadow: 0 10px 30px rgb(0 0 0 / 0.35);
+  color-scheme: dark;
+}
 
+:root[data-theme='light'] {
+  --bg: #f4f5f9;
+  --surface: #ffffff;
+  --surface-raised: #f0f1f6;
+  --surface-sunken: #dfe2ec;
+  --border: #d6d9e3;
+  --text: #161923;
+  --text-muted: #5b6273;
+  --accent: #6a5ae0;
+  --accent-strong: #5545cc;
+  --accent-contrast: #ffffff;
+  --success: #17895a;
+  --danger: #d23f3f;
+  --warning: #a8670f;
+  --toggle-off: #b8bccb;
+  --toggle-thumb: #ffffff;
+  --shadow: 0 10px 30px rgb(22 25 35 / 0.12);
+  color-scheme: light;
+}
+
+:root {
   --radius: 12px;
   --radius-small: 8px;
-  --shadow: 0 10px 30px rgb(0 0 0 / 0.35);
   --content-width: 880px;
 
   font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.5;
   color: var(--text);
   background: var(--bg);
-  color-scheme: dark;
   -webkit-font-smoothing: antialiased;
 }
 

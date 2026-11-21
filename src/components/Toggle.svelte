@@ -35,7 +35,7 @@
     width: 42px;
     height: 24px;
     border-radius: 999px;
-    background: var(--border);
+    background: var(--toggle-off);
     position: relative;
     transition: background 0.15s;
     margin-top: 2px;
@@ -48,7 +48,8 @@
     width: 18px;
     height: 18px;
     border-radius: 50%;
-    background: var(--text);
+    background: var(--toggle-thumb);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
     transition: transform 0.15s;
   }
 

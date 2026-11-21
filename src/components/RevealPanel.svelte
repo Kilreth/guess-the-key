@@ -55,14 +55,14 @@
     text-align: center;
     border-color: var(--danger);
     background:
-      linear-gradient(180deg, rgb(255 107 107 / 0.1), transparent 50%),
+      linear-gradient(180deg, color-mix(in srgb, var(--danger) 10%, transparent), transparent 50%),
       var(--surface);
   }
 
   .reveal.correct {
     border-color: var(--success);
     background:
-      linear-gradient(180deg, rgb(60 207 145 / 0.12), transparent 50%),
+      linear-gradient(180deg, color-mix(in srgb, var(--success) 12%, transparent), transparent 50%),
       var(--surface);
   }
 

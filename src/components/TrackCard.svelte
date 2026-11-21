@@ -24,7 +24,7 @@
     padding: 1.25rem;
     /* Soft glow behind the cover */
     background:
-      radial-gradient(circle at 0% 50%, rgb(139 124 255 / 0.18), transparent 60%),
+      radial-gradient(circle at 0% 50%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%),
       var(--surface);
   }
 
