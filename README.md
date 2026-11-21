@@ -42,7 +42,7 @@ src/
     GameScreen            Steps 2-5: header, scoreboard, current song
     SongRound             One song: load, play, guess, reveal
     AudioPlayer           Preview playback (locked in hard mode)
-    KeyPicker             The guess grid: 24 keys, or 12 relative pairs
+    KeyPicker             The 24-key guess grid (highlights relative pairs)
     RevealPanel           Step 3: answer, confidence, Next
     FinalScreen           Step 6: score, link, toggles, copy link, play again
   lib/

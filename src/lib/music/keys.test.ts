@@ -5,7 +5,6 @@ import {
   keyName,
   parseKey,
   relativeKey,
-  relativeMajor,
   relativePairName,
   shortKeyName,
 } from './keys';
@@ -47,10 +46,9 @@ describe('keys', () => {
     expect(relativeKey({ tonic: 9, mode: 'minor' })).toEqual({ tonic: 0, mode: 'major' });
   });
 
-  it('names relative pairs major first, from either key', () => {
+  it('names relative pairs starting from the given key', () => {
     expect(relativePairName({ tonic: 0, mode: 'major' })).toBe('C major or A minor');
-    expect(relativePairName({ tonic: 9, mode: 'minor' })).toBe('C major or A minor');
-    expect(relativeMajor({ tonic: 10, mode: 'minor' })).toEqual({ tonic: 1, mode: 'major' });
+    expect(relativePairName({ tonic: 2, mode: 'minor' })).toBe('D minor or F major');
   });
 
   it('only accepts relative keys when allowed', () => {

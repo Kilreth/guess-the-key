@@ -30,6 +30,7 @@ describe('session', () => {
   it('names a guess as a relative pair only when relative keys are allowed', () => {
     const cMajor = { tonic: 0, mode: 'major' } as const;
     expect(guessName(cMajor, true)).toBe('C major or A minor');
+    expect(guessName({ tonic: 2, mode: 'minor' }, true)).toBe('D minor or F major');
     expect(guessName(cMajor, false)).toBe('C major');
   });
 

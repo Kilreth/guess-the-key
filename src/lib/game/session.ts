@@ -77,8 +77,8 @@ export function guessOutcome(guess: Key | null, answer: Key, allowRelativeKeys: 
 }
 
 /**
- * Display text for a guess. With relative keys allowed, the picker offers
- * relative pairs rather than single keys, so the guess is named as a pair.
+ * Display text for a guess. With relative keys allowed, a guess covers the
+ * chosen key and its relative, so both are named, the chosen key first.
  */
 export function guessName(guess: Key, allowRelativeKeys: boolean): string {
   return allowRelativeKeys ? relativePairName(guess) : keyName(guess);

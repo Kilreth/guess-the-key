@@ -135,7 +135,7 @@
       <RevealPanel {result} answer={result.answer} allowRelativeKeys={settings.allowRelativeKeys} {isLast} {onNext} />
     {:else}
       <div class="card">
-        <KeyPicker bind:selected groupRelative={settings.allowRelativeKeys} disabled={submitted !== undefined} />
+        <KeyPicker bind:selected highlightRelative={settings.allowRelativeKeys} disabled={submitted !== undefined} />
         <div class="actions">
           {#if submitted !== undefined}
             <p class="muted" aria-live="polite">Working out the key…</p>
