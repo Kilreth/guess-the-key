@@ -4,7 +4,7 @@
  */
 
 import type { Collection } from '../deezer/api';
-import { isCorrectGuess, type Key } from '../music/keys';
+import { isCorrectGuess, keyName, relativePairName, type Key } from '../music/keys';
 import { shuffle } from '../shuffle';
 
 export interface Settings {
@@ -74,6 +74,14 @@ export function recordResult(session: Session, result: SongResult): Session {
 
 export function guessOutcome(guess: Key | null, answer: Key, allowRelativeKeys: boolean): Outcome {
   return guess && isCorrectGuess(guess, answer, allowRelativeKeys) ? 'correct' : 'wrong';
+}
+
+/**
+ * Display text for a guess. With relative keys allowed, the picker offers
+ * relative pairs rather than single keys, so the guess is named as a pair.
+ */
+export function guessName(guess: Key, allowRelativeKeys: boolean): string {
+  return allowRelativeKeys ? relativePairName(guess) : keyName(guess);
 }
 
 /** Skipped songs count toward "complete", but never toward "correct". */

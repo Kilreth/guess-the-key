@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { keyName, relativeKey, sameKey } from '../lib/music/keys';
-  import type { KeyEstimate, SongResult } from '../lib/game/session';
+  import { keyName } from '../lib/music/keys';
+  import { guessName, type KeyEstimate, type SongResult } from '../lib/game/session';
 
   let {
     result,
@@ -17,7 +17,6 @@
   } = $props();
 
   const correct = $derived(result.outcome === 'correct');
-  const viaRelative = $derived(correct && result.guess !== null && !sameKey(result.guess, answer.key));
 </script>
 
 <section class="card reveal" class:correct aria-live="polite">
@@ -34,15 +33,9 @@
     </div>
     <div>
       <dt>Your guess</dt>
-      <dd>{result.guess ? keyName(result.guess) : 'No guess in time'}</dd>
+      <dd>{result.guess ? guessName(result.guess, allowRelativeKeys) : 'No guess in time'}</dd>
     </div>
   </dl>
-
-  {#if viaRelative}
-    <p class="note muted">Counted as correct: {keyName(result.guess!)} is the relative key.</p>
-  {:else if !correct && allowRelativeKeys}
-    <p class="note muted">The relative key, {keyName(relativeKey(answer.key))}, would also have counted.</p>
-  {/if}
 
   <!-- svelte-ignore a11y_autofocus -->
   <button class="btn btn-primary btn-large" onclick={onNext} autofocus>
@@ -81,7 +74,7 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     gap: 1rem;
-    margin: 0 0 1rem;
+    margin: 0 0 1.5rem;
   }
 
   dt {
@@ -101,8 +94,4 @@
     font-size: 1.5rem;
   }
 
-  .note {
-    margin: 0 0 1.25rem;
-    font-size: 0.9rem;
-  }
 </style>

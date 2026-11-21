@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ALL_KEYS, isCorrectGuess, keyName, parseKey, relativeKey } from './keys';
+import { ALL_KEYS, isCorrectGuess, keyName, parseKey, relativeKey, relativeMajor, relativePairName } from './keys';
 
 describe('keys', () => {
   it('has 24 keys', () => {
@@ -21,6 +21,12 @@ describe('keys', () => {
   it('finds relative keys in both directions', () => {
     expect(relativeKey({ tonic: 0, mode: 'major' })).toEqual({ tonic: 9, mode: 'minor' });
     expect(relativeKey({ tonic: 9, mode: 'minor' })).toEqual({ tonic: 0, mode: 'major' });
+  });
+
+  it('names relative pairs major first, from either key', () => {
+    expect(relativePairName({ tonic: 0, mode: 'major' })).toBe('C major or A minor');
+    expect(relativePairName({ tonic: 9, mode: 'minor' })).toBe('C major or A minor');
+    expect(relativeMajor({ tonic: 10, mode: 'minor' })).toEqual({ tonic: 1, mode: 'major' });
   });
 
   it('only accepts relative keys when allowed', () => {

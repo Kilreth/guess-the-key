@@ -61,6 +61,17 @@ export function relativeKey(key: Key): Key {
     : { tonic: (key.tonic + 3) % 12, mode: 'major' };
 }
 
+/** The major key of a relative pair: the key itself if major, otherwise its relative major. */
+export function relativeMajor(key: Key): Key {
+  return key.mode === 'major' ? key : relativeKey(key);
+}
+
+/** Names a relative pair, major first, e.g. "C major or A minor". */
+export function relativePairName(key: Key): string {
+  const major = relativeMajor(key);
+  return `${keyName(major)} or ${keyName(relativeKey(major))}`;
+}
+
 export function isCorrectGuess(guess: Key, answer: Key, allowRelativeKeys: boolean): boolean {
   return sameKey(guess, answer) || (allowRelativeKeys && sameKey(guess, relativeKey(answer)));
 }

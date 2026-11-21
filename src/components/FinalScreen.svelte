@@ -1,6 +1,6 @@
 <script lang="ts">
   import SettingsSummary from './SettingsSummary.svelte';
-  import { getScore, type Outcome, type Session } from '../lib/game/session';
+  import { getScore, guessName, type Outcome, type Session } from '../lib/game/session';
   import { keyName } from '../lib/music/keys';
   import { buildGameLink } from '../lib/routing';
 
@@ -60,7 +60,7 @@
           {:else if result.answer}
             <span>{keyName(result.answer.key)}</span>
             <span class="muted">
-              {result.guess ? `You: ${keyName(result.guess)}` : 'No guess'}
+              {result.guess ? `You: ${guessName(result.guess, session.settings.allowRelativeKeys)}` : 'No guess'}
             </span>
           {/if}
         </span>
