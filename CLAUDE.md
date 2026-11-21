@@ -9,23 +9,27 @@ The game loop is:
 
 1. The user chooses what song(s) to play.
   1a. A text box lets the user submit a Deezer song/album/playlist link.
-  1b. Alternatively, the user may select from "Jonathan's picks", which is a list of pre-curated albums or playlists.
+  1b. Alternatively, the user may select from "Jonathan's picks", which is a list of pre-curated albums or playlists. These should be loaded from a JSON file.
   1c. A "Scramble" toggle is set to yes by default. If enabled, the order of songs in an album or playlist will be randomized.
-  1d. A "Hard mode" toggle is set to no by default. If enabled, songs cannot be rewinded or listened to again per guess.
-2. A song will be played using Deezer's free 30-second teaser. The user can input their musical key guess at any time.
-  2a. Possible guesses are the twelve major and minor keys. The best way to present these is up to you.
-  2b. While the song plays, the app should determine the answer (the musical key) using the essentia.js library.
+  1d. An "Allow relative keys" toggle is set to yes by default. If enabled, relative keys (e.g. C major <=> A minor) both count as correct.
+  1e. A "Hard mode" toggle is set to no by default. If enabled, songs cannot be rewinded, paused, or listened to again per guess, and the user fails the guess if no guess was submitted before playback ends.
+2. A song will be played using Deezer's free 30-second preview. The user can input their musical key guess at any time.
+  2a. Possible guesses are the twelve major and twelve minor keys. The best way to present these is up to you.
+  2b. When the song starts, the app should also determine the answer (the musical key) using the essentia.js library.
   2c. The song title, contributing artists, and album art should be professionally displayed.
+  2d. If Deezer does not have a preview for a song, the song should be skipped, and a popup should say what was skipped.
+  2e. If the app fails to fetch the song preview, an error should appear saying so. A button should also appear to try again.
 3. Once the user submits their guess, the app displays the answer it calculated, and whether or not the user was right.
   3a. The key confidence score from essentia.js should also be displayed.
   3b. A Next button proceeds to the next song.
-  3c. A smaller "Not the key?" button lets the game proceed as if the user had guessed correctly. This allows for the case where the game calculated the wrong key.
 4. The app updates the user's score on display, e.g. 1/10 complete, 1/1 correct.
+  4a. If any songs were unavailable, display an extra score, e.g. 10/10 complete, 9/10 correct, 1/10 skipped.
 5. Repeat from step 2 until all songs have been guessed.
+  5a. Song content should be lazy-loaded as each song is encountered. No limit to album or playlist size is needed for now.
 6. A final screen neatly displays the user's score.
-  6a. For completeness in screenshots, the original Deezer link should be displayed, as well as hard mode being active.
+  6a. For completeness in screenshots, the original Deezer link should be displayed, as well as the state of any toggles.
   6b. A "Copy game link" button should copy a clipboard link to this web app which lets other users play using the same Deezer link.
-  6b. A "play again" button takes the user back to step 1.
+  6c. A "play again" button takes the user back to step 1.
 
 The navigation bar should have multiple pages:
 * A Play tab containing the game.
