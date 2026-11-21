@@ -1,4 +1,5 @@
 <script lang="ts">
+  import PickTile from './PickTile.svelte';
   import Toggle from './Toggle.svelte';
   import { fetchCollection } from '../lib/deezer/api';
   import { parseDeezerLink } from '../lib/deezer/links';
@@ -64,19 +65,14 @@
     <ul class="picks">
       {#each PICKS as pick (pick.link)}
         <li>
-          <button
-            type="button"
-            class="pick"
-            class:selected={pick.link === link.trim()}
-            aria-pressed={pick.link === link.trim()}
-            onclick={() => {
+          <PickTile
+            {pick}
+            selected={pick.link === link.trim()}
+            onSelect={() => {
               link = pick.link;
               error = '';
             }}
-          >
-            <span class="pick-name">{pick.name}</span>
-            {#if pick.description}<span class="muted">{pick.description}</span>{/if}
-          </button>
+          />
         </li>
       {/each}
     </ul>
@@ -141,39 +137,17 @@
 
   .picks {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
     gap: 0.75rem;
     list-style: none;
     margin: 0;
     padding: 0;
   }
 
-  .pick {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    text-align: left;
-    padding: 0.85rem 1rem;
-    border-radius: var(--radius-small);
-    border: 1px solid var(--border);
-    background: var(--surface-raised);
-    font-size: 0.9rem;
-  }
-
-  .pick:hover {
-    border-color: var(--accent);
-  }
-
-  .pick.selected {
-    border-color: var(--accent);
-    box-shadow: inset 0 0 0 1px var(--accent);
-  }
-
-  .pick-name {
-    font-weight: 600;
-    font-size: 1rem;
+  @media (max-width: 520px) {
+    .picks {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   .toggles {

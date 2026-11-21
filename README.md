@@ -25,7 +25,8 @@ Asset paths are relative and routing uses the URL hash, so no server configurati
 ## Editing content
 
 - **Jonathan's picks:** edit `src/data/picks.json`. Each entry has a `name`, an optional
-  `description`, and a full deezer.com album, playlist or track `link`.
+  `description`, and a full deezer.com album, playlist or track `link`. Cover art is fetched
+  from Deezer automatically.
 - **About page:** edit `src/pages/AboutPage.svelte`.
 - **Colors and fonts:** the design tokens are at the top of `src/app.css`, with one set of
   colors for dark mode and one for light mode. Components use only these variables, so a
@@ -39,6 +40,7 @@ src/
   pages/                  One component per nav tab (Play, About)
   components/             UI components
     SetupScreen           Step 1: link, picks, toggles
+    PickTile              One of Jonathan's picks, with its cover art
     GameScreen            Steps 2-5: header, scoreboard, current song
     SongRound             One song: load, play, guess, reveal
     AudioPlayer           Preview playback (locked in hard mode)

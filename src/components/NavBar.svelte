@@ -51,6 +51,7 @@
     font-size: 1.1rem;
     color: var(--text);
     text-decoration: none;
+    white-space: nowrap;
   }
 
   .end {
@@ -78,6 +79,20 @@
 
   ul a:hover {
     color: var(--text);
+  }
+
+  @media (max-width: 420px) {
+    nav {
+      padding-inline: 1rem;
+    }
+
+    .end {
+      gap: 0.4rem;
+    }
+
+    ul a {
+      padding: 0.4rem 0.65rem;
+    }
   }
 
   ul a[aria-current='page'] {

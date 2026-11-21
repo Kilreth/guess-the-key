@@ -81,6 +81,13 @@ async function fetchAllTrackIds(path: string): Promise<number[]> {
   }
 }
 
+/** URL of the cover art (albums, tracks) or picture (playlists) for a link. */
+export async function fetchArtworkUrl(source: DeezerSource): Promise<string> {
+  if (source.type === 'track') return (await fetchTrack(source.id)).coverUrl;
+  const info = await request<{ cover_big?: string; picture_big?: string }>(`/${source.type}/${source.id}`);
+  return (source.type === 'album' ? info.cover_big : info.picture_big) ?? '';
+}
+
 /** Resolves a link to its title and track IDs. Track details are loaded later, one at a time. */
 export async function fetchCollection(source: DeezerSource): Promise<Collection> {
   if (source.type === 'track') {

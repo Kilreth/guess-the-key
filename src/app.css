@@ -47,6 +47,10 @@
 }
 
 :root {
+  /* Text over album art stays light in both themes, on a dark scrim */
+  --on-image: #ffffff;
+  --image-scrim: linear-gradient(180deg, transparent 20%, rgb(0 0 0 / 0.55) 55%, rgb(0 0 0 / 0.88) 100%);
+
   --radius: 12px;
   --radius-small: 8px;
   --content-width: 880px;
