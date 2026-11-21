@@ -9,7 +9,7 @@
   <nav>
     <a class="brand" href={pageHref('play')}>
       <img src="./favicon.svg" alt="" width="28" height="28" />
-      Key Guesser
+      Guess the Key
     </a>
     <div class="end">
       <ul>

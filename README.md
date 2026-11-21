@@ -1,4 +1,4 @@
-# Key Guesser
+# Guess the Key
 
 An ear training game: listen to 30-second Deezer previews and guess each song's musical key.
 The app detects the answer in the browser with [essentia.js](https://mtg.github.io/essentia.js/).

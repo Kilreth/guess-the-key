@@ -37,7 +37,7 @@
 </script>
 
 <section class="intro">
-  <h1>Guess the key</h1>
+  <h1>Guess the Key</h1>
   <p class="muted">Listen to 30-second previews from Deezer and name the musical key of each song.</p>
 </section>
 
