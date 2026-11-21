@@ -51,5 +51,6 @@ Notes from Claude:
 * Pages use hash-based routing (e.g. #/play, #/about) so the app works on any static host.
 * The Deezer API is called via JSONP, because it doesn't allow cross-origin fetch requests. Preview MP3s can be fetched directly. If Deezer ever drops JSONP, ask Jonathan before adding a proxy.
 * Deezer preview URLs expire after roughly 15 minutes, so each track's details are fetched right before it plays.
+* Switching to another tab (e.g. About) keeps the Play tab running in the background: a game in progress keeps playing, and the link box keeps its contents.
 
 See README.md for commands, project structure and how the app works.

@@ -4,15 +4,24 @@
   import AboutPage from './pages/AboutPage.svelte';
   import PlayPage from './pages/PlayPage.svelte';
   import { route } from './lib/route.svelte';
+  import { LINK_PARAM } from './lib/routing';
+
+  // Read once at startup: a shared game link pre-fills the link box.
+  const initialLink = route.params.get(LINK_PARAM) ?? '';
 </script>
 
 <NavBar current={route.page} />
 
 <main>
+  <!--
+    The Play page stays mounted while other pages are shown, so a game in
+    progress (including its audio) and the link box survive tab switches.
+  -->
+  <div hidden={route.page !== 'play'}>
+    <PlayPage {initialLink} />
+  </div>
   {#if route.page === 'about'}
     <AboutPage />
-  {:else}
-    <PlayPage initialLink={route.params.get('link') ?? ''} />
   {/if}
 </main>
 
