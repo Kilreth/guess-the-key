@@ -8,32 +8,41 @@ export interface Key {
   mode: Mode;
 }
 
-const SHARP_NAMES = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
-const FLAT_NAMES = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'];
+/**
+ * Each key's conventional spelling: the one whose key signature has fewer
+ * sharps or flats (e.g. B♭ major, not A♯ major; C♯ minor, not D♭ minor).
+ * F♯/G♭ major and D♯/E♭ minor tie at six; sharps are used for both, so the
+ * relative pair F♯ major / D♯ minor is spelled consistently.
+ */
+const TONIC_NAMES: Record<Mode, string[]> = {
+  major: ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'],
+  minor: ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'B♭', 'B'],
+};
+const BLACK_KEY_PITCHES = new Set([1, 3, 6, 8, 10]);
 const LETTER_PITCH: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 
 export const MODES: Mode[] = ['major', 'minor'];
 export const PITCH_CLASSES = Array.from({ length: 12 }, (_, i) => i);
 export const ALL_KEYS: Key[] = MODES.flatMap((mode) => PITCH_CLASSES.map((tonic) => ({ tonic, mode })));
 
-export function sharpName(tonic: number): string {
-  return SHARP_NAMES[tonic];
+/** True for pitches on a piano's black keys (C♯/D♭, D♯/E♭, F♯/G♭, G♯/A♭, A♯/B♭). */
+export function isBlackKey(tonic: number): boolean {
+  return BLACK_KEY_PITCHES.has(tonic);
 }
 
-/** The flat spelling, or null for natural notes. */
-export function flatName(tonic: number): string | null {
-  return FLAT_NAMES[tonic] === SHARP_NAMES[tonic] ? null : FLAT_NAMES[tonic];
+/** The tonic's conventional spelling in this key, e.g. "B♭" for B♭ minor. */
+export function tonicName(key: Key): string {
+  return TONIC_NAMES[key.mode][key.tonic];
 }
 
-/** e.g. "C", "F♯ / G♭" */
-export function tonicName(tonic: number): string {
-  const flat = flatName(tonic);
-  return flat ? `${sharpName(tonic)} / ${flat}` : sharpName(tonic);
-}
-
-/** e.g. "F♯ / G♭ major" */
+/** e.g. "B♭ major" */
 export function keyName(key: Key): string {
-  return `${tonicName(key.tonic)} ${key.mode}`;
+  return `${tonicName(key)} ${key.mode}`;
+}
+
+/** Compact name, e.g. "B♭" for B♭ major and "C♯m" for C♯ minor. */
+export function shortKeyName(key: Key): string {
+  return tonicName(key) + (key.mode === 'minor' ? 'm' : '');
 }
 
 /** Parses a note name such as "C", "F#", "Bb" or "E♭". */

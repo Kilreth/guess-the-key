@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { ALL_KEYS, isCorrectGuess, keyName, parseKey, relativeKey, relativeMajor, relativePairName } from './keys';
+import {
+  ALL_KEYS,
+  isCorrectGuess,
+  keyName,
+  parseKey,
+  relativeKey,
+  relativeMajor,
+  relativePairName,
+  shortKeyName,
+} from './keys';
 
 describe('keys', () => {
   it('has 24 keys', () => {
@@ -13,9 +22,24 @@ describe('keys', () => {
     expect(() => parseKey('H', 'major')).toThrow();
   });
 
-  it('names keys with sharps and flats', () => {
+  it('names keys with their conventional spelling', () => {
     expect(keyName({ tonic: 0, mode: 'major' })).toBe('C major');
-    expect(keyName({ tonic: 6, mode: 'minor' })).toBe('F♯ / G♭ minor');
+    expect(keyName({ tonic: 10, mode: 'major' })).toBe('B♭ major');
+    expect(keyName({ tonic: 1, mode: 'major' })).toBe('D♭ major');
+    expect(keyName({ tonic: 1, mode: 'minor' })).toBe('C♯ minor');
+    expect(keyName({ tonic: 10, mode: 'minor' })).toBe('B♭ minor');
+    expect(shortKeyName({ tonic: 8, mode: 'minor' })).toBe('G♯m');
+  });
+
+  it('spells every relative pair consistently', () => {
+    // e.g. F♯ major pairs with D♯ minor, never E♭ minor.
+    const accidental = (key: Parameters<typeof keyName>[0]) => keyName(key).match(/[♯♭]/)?.[0];
+    for (const major of ALL_KEYS.filter((k) => k.mode === 'major')) {
+      const minor = relativeKey(major);
+      const [a, b] = [accidental(major), accidental(minor)];
+      if (a && b) expect(a).toBe(b);
+    }
+    expect(relativePairName({ tonic: 6, mode: 'major' })).toBe('F♯ major or D♯ minor');
   });
 
   it('finds relative keys in both directions', () => {

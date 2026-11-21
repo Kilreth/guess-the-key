@@ -47,7 +47,7 @@ Notes from Claude:
 * The "correct" and "skipped" scores are out of the songs completed so far.
 * Shared game links carry only the Deezer link parameter, not the toggle states.
 * Only full deezer.com track/album/playlist URLs are supported. Short links (e.g. link.deezer.com) show an error asking for the full URL, because they can't be resolved from the browser.
-* Keys are named with sharps, with the flat equivalent alongside where one exists (e.g. "F# / Gb major").
+* Keys use their conventional spelling: whichever of the sharp or flat name has fewer accidentals in its key signature (e.g. Bb major, not A# major; C# minor, not Db minor). For the tie at six accidentals, F# major and D# minor are used, so the relative pair is spelled consistently.
 * With "Allow relative keys" on, the key picker shows 12 choices, each a major key paired with its relative minor (e.g. "C / Am"), and guesses are shown as a pair ("C major or A minor"). With it off, the picker shows all 24 keys.
 * Pages use hash-based routing (e.g. #/play, #/about) so the app works on any static host.
 * The Deezer API is called via JSONP, because it doesn't allow cross-origin fetch requests. Preview MP3s can be fetched directly. If Deezer ever drops JSONP, ask Jonathan before adding a proxy.

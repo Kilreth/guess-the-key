@@ -4,7 +4,17 @@
    * `groupRelative`, 12 buttons, each a major key and its relative minor;
    * the selected value is then the major key of the pair.
    */
-  import { MODES, PITCH_CLASSES, flatName, relativeKey, sameKey, sharpName, type Key, type Mode } from '../lib/music/keys';
+  import {
+    MODES,
+    PITCH_CLASSES,
+    isBlackKey,
+    keyName,
+    relativeKey,
+    sameKey,
+    shortKeyName,
+    type Key,
+    type Mode,
+  } from '../lib/music/keys';
 
   let {
     selected = $bindable(),
@@ -13,18 +23,6 @@
   }: { selected: Key | null; groupRelative: boolean; disabled?: boolean } = $props();
 
   const MODE_LABELS: Record<Mode, string> = { major: 'Major', minor: 'Minor' };
-
-  /** Button text for a key, e.g. { sharp: 'C♯m', flat: 'D♭m' }. */
-  function label(key: Key): { sharp: string; flat: string | null } {
-    const suffix = key.mode === 'minor' ? 'm' : '';
-    const flat = flatName(key.tonic);
-    return { sharp: sharpName(key.tonic) + suffix, flat: flat && flat + suffix };
-  }
-
-  function ariaName(key: Key): string {
-    const flat = flatName(key.tonic);
-    return `${sharpName(key.tonic)}${flat ? ` or ${flat}` : ''} ${key.mode}`;
-  }
 
   function isSelected(key: Key): boolean {
     return selected !== null && sameKey(selected, key);
@@ -35,18 +33,14 @@
   <button
     type="button"
     class="key"
-    class:black={flatName(key.tonic) !== null}
+    class:black={isBlackKey(key.tonic)}
     class:selected={isSelected(key)}
     aria-pressed={isSelected(key)}
-    aria-label={pair ? `${ariaName(key)}, or ${ariaName(pair)}` : ariaName(key)}
+    aria-label={pair ? `${keyName(key)} or ${keyName(pair)}` : keyName(key)}
     onclick={() => (selected = key)}
   >
     {#each pair ? [key, pair] : [key] as part, index (index)}
-      {@const text = label(part)}
-      <span class="name" class:secondary={index > 0}>
-        <span class="sharp">{text.sharp}</span>
-        {#if text.flat}<span class="flat">{pair ? ' / ' : ''}{text.flat}</span>{/if}
-      </span>
+      <span class="name" class:secondary={index > 0}>{shortKeyName(part)}</span>
     {/each}
   </button>
 {/snippet}
@@ -54,7 +48,7 @@
 <fieldset {disabled}>
   <legend>Your guess</legend>
   {#if groupRelative}
-    <p class="hint muted">Relative keys are grouped: each choice is a major key and its relative minor.</p>
+    <p class="hint muted">Relative keys are grouped: each choice covers both keys, e.g. C major and A minor.</p>
     <div class="keys grouped">
       {#each PITCH_CLASSES as tonic (tonic)}
         {@const major: Key = { tonic, mode: 'major' }}
@@ -126,7 +120,7 @@
     align-items: center;
     justify-content: center;
     gap: 0.1rem;
-    min-height: 3.25rem;
+    min-height: 2.75rem;
     padding: 0.35rem 0.25rem;
     border-radius: var(--radius-small);
     border: 1px solid var(--border);
@@ -154,34 +148,21 @@
     color: var(--accent-contrast);
   }
 
-  /* Ungrouped: sharp name above, flat name below */
-  .keys:not(.grouped) .name {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .sharp {
+  .name {
     font-weight: 700;
   }
 
-  .flat {
-    font-size: 0.75rem;
-    opacity: 0.7;
-  }
-
-  /* Grouped: major on the first line, relative minor below */
-  .grouped .flat {
-    font-size: inherit;
+  /* Grouped: the major and its relative minor get equal weight, split by a thin rule */
+  .grouped .name {
+    font-weight: 600;
+    min-width: 2.5em;
+    text-align: center;
   }
 
   .name.secondary {
-    font-size: 0.85rem;
-    opacity: 0.75;
-  }
-
-  .name.secondary .sharp {
-    font-weight: 500;
+    margin-top: 0.15rem;
+    padding-top: 0.2rem;
+    border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent);
   }
 
   @media (max-width: 640px) {
