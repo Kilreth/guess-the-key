@@ -1,22 +1,52 @@
 [
   {
-    "name": "Discovery",
-    "description": "Daft Punk",
-    "link": "https://www.deezer.com/album/302127"
+    "name": "eternal sunshine",
+    "description": "Ariana Grande",
+    "link": "https://www.deezer.com/en/album/556294552"
   },
   {
-    "name": "Kind Of Blue",
-    "description": "Miles Davis",
-    "link": "https://www.deezer.com/album/1441464"
+    "name": "Beneath the Skin",
+    "description": "Of Monsters and Men",
+    "link": "https://www.deezer.com/en/album/10474030"
   },
   {
-    "name": "Abbey Road",
-    "description": "The Beatles",
-    "link": "https://www.deezer.com/album/12047952"
+    "name": "English Rain",
+    "description": "Gabrielle Aplin",
+    "link": "https://www.deezer.com/en/album/6575818"
   },
   {
-    "name": "Feel Good Pop",
-    "description": "Deezer playlist",
-    "link": "https://www.deezer.com/playlist/1964085082"
+    "name": "Winterwell",
+    "description": "Mree",
+    "link": "https://www.deezer.com/en/album/290554652"
+  },
+  {
+    "name": "Beautiful Lies",
+    "description": "Birdy",
+    "link": "https://www.deezer.com/en/album/12611884"
+  },
+  {
+    "name": "Watermark",
+    "description": "Enya",
+    "link": "https://www.deezer.com/en/album/1352749"
+  },
+  {
+    "name": "Alter Ego",
+    "description": "EGOIST",
+    "link": "https://www.deezer.com/en/album/151904532"
+  },
+  {
+    "name": "Owari no Hoshi no Love Song",
+    "description": "Jun Maeda, yanaginagi",
+    "link": "https://www.deezer.com/en/album/642724491"
+  },
+  {
+    "name": "Mashou no Kamatoto (魔性のカマトト)",
+    "description": "Maigo Hanyuu",
+    "link": "https://www.deezer.com/en/album/263190472"
+  },
+  {
+    "name": "Chou no Arika (蝶ノ在リ処)",
+    "description": "arcane753",
+    "link": "https://www.deezer.com/en/album/599402142"
   }
 ]
