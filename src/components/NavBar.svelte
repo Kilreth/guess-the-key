@@ -1,0 +1,77 @@
+<script lang="ts">
+  import { PAGES, pageHref, type Page } from '../lib/routing';
+
+  let { current }: { current: Page } = $props();
+</script>
+
+<header>
+  <nav>
+    <a class="brand" href={pageHref('play')}>
+      <img src="./favicon.svg" alt="" width="28" height="28" />
+      Key Guesser
+    </a>
+    <ul>
+      {#each PAGES as { page, label } (page)}
+        <li>
+          <a href={pageHref(page)} aria-current={current === page ? 'page' : undefined}>{label}</a>
+        </li>
+      {/each}
+    </ul>
+  </nav>
+</header>
+
+<style>
+  header {
+    border-bottom: 1px solid var(--border);
+    background: rgb(15 17 23 / 0.85);
+    backdrop-filter: blur(8px);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  nav {
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  ul {
+    display: flex;
+    gap: 0.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  ul a {
+    display: block;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  ul a:hover {
+    color: var(--text);
+  }
+
+  ul a[aria-current='page'] {
+    background: var(--surface-raised);
+    color: var(--text);
+  }
+</style>

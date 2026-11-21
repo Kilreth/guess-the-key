@@ -1,0 +1,66 @@
+/** Musical key model: the 24 major and minor keys, naming, and comparison. */
+
+export type Mode = 'major' | 'minor';
+
+export interface Key {
+  /** Pitch class of the tonic: 0 = C, 1 = C#/Db, ... 11 = B. */
+  tonic: number;
+  mode: Mode;
+}
+
+const SHARP_NAMES = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
+const FLAT_NAMES = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'];
+const LETTER_PITCH: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+
+export const MODES: Mode[] = ['major', 'minor'];
+export const PITCH_CLASSES = Array.from({ length: 12 }, (_, i) => i);
+export const ALL_KEYS: Key[] = MODES.flatMap((mode) => PITCH_CLASSES.map((tonic) => ({ tonic, mode })));
+
+export function sharpName(tonic: number): string {
+  return SHARP_NAMES[tonic];
+}
+
+/** The flat spelling, or null for natural notes. */
+export function flatName(tonic: number): string | null {
+  return FLAT_NAMES[tonic] === SHARP_NAMES[tonic] ? null : FLAT_NAMES[tonic];
+}
+
+/** e.g. "C", "F♯ / G♭" */
+export function tonicName(tonic: number): string {
+  const flat = flatName(tonic);
+  return flat ? `${sharpName(tonic)} / ${flat}` : sharpName(tonic);
+}
+
+/** e.g. "F♯ / G♭ major" */
+export function keyName(key: Key): string {
+  return `${tonicName(key.tonic)} ${key.mode}`;
+}
+
+/** Parses a note name such as "C", "F#", "Bb" or "E♭". */
+export function parsePitchClass(note: string): number {
+  const match = note.trim().match(/^([A-Ga-g])([#♯b♭]*)$/);
+  if (!match) throw new Error(`Unrecognized note name: ${note}`);
+  const accidentals = [...match[2]].reduce((sum, ch) => sum + (ch === '#' || ch === '♯' ? 1 : -1), 0);
+  return (LETTER_PITCH[match[1].toUpperCase()] + accidentals + 12) % 12;
+}
+
+export function parseKey(note: string, scale: string): Key {
+  const mode = scale.trim().toLowerCase();
+  if (mode !== 'major' && mode !== 'minor') throw new Error(`Unrecognized scale: ${scale}`);
+  return { tonic: parsePitchClass(note), mode };
+}
+
+export function sameKey(a: Key, b: Key): boolean {
+  return a.tonic === b.tonic && a.mode === b.mode;
+}
+
+/** The relative major/minor, e.g. C major <=> A minor. */
+export function relativeKey(key: Key): Key {
+  return key.mode === 'major'
+    ? { tonic: (key.tonic + 9) % 12, mode: 'minor' }
+    : { tonic: (key.tonic + 3) % 12, mode: 'major' };
+}
+
+export function isCorrectGuess(guess: Key, answer: Key, allowRelativeKeys: boolean): boolean {
+  return sameKey(guess, answer) || (allowRelativeKeys && sameKey(guess, relativeKey(answer)));
+}

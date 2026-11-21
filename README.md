@@ -1,0 +1,74 @@
+# Key Guesser
+
+An ear training game: listen to 30-second Deezer previews and guess each song's musical key.
+The app detects the answer in the browser with [essentia.js](https://mtg.github.io/essentia.js/).
+It is a static site with no server.
+
+See [CLAUDE.md](./CLAUDE.md) for the full game specification and design decisions.
+
+## Getting started
+
+Requires [Node.js](https://nodejs.org/) 20 or later.
+
+```sh
+npm install
+npm run dev       # start a local dev server at http://localhost:5173
+npm test          # run unit tests
+npm run check     # type-check
+npm run build     # build the static site into dist/
+npm run preview   # serve the built site locally
+```
+
+To deploy, upload the contents of `dist/` to any static host (e.g. GitHub Pages or Netlify).
+Asset paths are relative and routing uses the URL hash, so no server configuration is needed.
+
+## Editing content
+
+- **Jonathan's picks:** edit `src/data/picks.json`. Each entry has a `name`, an optional
+  `description`, and a full deezer.com album, playlist or track `link`.
+- **About page:** edit `src/pages/AboutPage.svelte`.
+- **Colors and fonts:** the design tokens are at the top of `src/app.css`.
+
+## Project structure
+
+```
+src/
+  App.svelte              Nav bar and page switching
+  pages/                  One component per nav tab (Play, About)
+  components/             UI components
+    SetupScreen           Step 1: link, picks, toggles
+    GameScreen            Steps 2-5: header, scoreboard, current song
+    SongRound             One song: load, play, guess, reveal
+    AudioPlayer           Preview playback (locked in hard mode)
+    KeyPicker             The 24-key guess grid
+    RevealPanel           Step 3: answer, confidence, Next
+    FinalScreen           Step 6: score, link, toggles, copy link, play again
+  lib/
+    deezer/               Link parsing, JSONP client, Deezer API
+    audio/                Preview download, decoding, key analysis worker
+    music/keys.ts         Key model: names, parsing, relative keys
+    game/                 Session state, scoring, setting labels (no UI code)
+    routing.ts            Hash routes and shareable game links
+    ui/toasts.svelte.ts   Popup notifications
+  data/picks.json         Jonathan's picks
+```
+
+Pure logic lives in `src/lib` and has unit tests next to it (`*.test.ts`). Components only
+handle display and user input.
+
+## How it works
+
+1. **Deezer.** The Deezer API sends no CORS headers, so `lib/deezer/jsonp.ts` calls it using JSONP.
+   Album and playlist track IDs are loaded up front, 100 per request. Each track's details are
+   fetched right before it plays, because preview URLs expire after about 15 minutes.
+2. **Audio.** `lib/audio/preview.ts` downloads each preview once. The same bytes feed the
+   `<audio>` player (via an object URL) and the key analysis.
+3. **Key detection.** The preview is decoded to mono at 44.1 kHz and sent to
+   `lib/audio/keyWorker.ts`, which runs Essentia's `KeyExtractor` in a web worker so playback
+   doesn't stutter. The key profile is the `KEY_PROFILE` constant in that file. Essentia's
+   `strength` value is shown as the confidence.
+
+## Licensing note
+
+essentia.js is licensed under the AGPL-3.0. Publishing a site that includes it generally means
+the site's source code must be available under a compatible license.

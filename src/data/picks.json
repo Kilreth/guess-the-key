@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Discovery",
+    "description": "Daft Punk",
+    "link": "https://www.deezer.com/album/302127"
+  },
+  {
+    "name": "Kind Of Blue",
+    "description": "Miles Davis",
+    "link": "https://www.deezer.com/album/1441464"
+  },
+  {
+    "name": "Abbey Road",
+    "description": "The Beatles",
+    "link": "https://www.deezer.com/album/12047952"
+  },
+  {
+    "name": "Feel Good Pop",
+    "description": "Deezer playlist",
+    "link": "https://www.deezer.com/playlist/1964085082"
+  }
+]

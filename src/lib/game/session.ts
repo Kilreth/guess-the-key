@@ -1,0 +1,88 @@
+/**
+ * Game session state and scoring. Pure functions: every update returns a new
+ * session, so the UI can treat sessions as immutable values.
+ */
+
+import type { Collection } from '../deezer/api';
+import { isCorrectGuess, type Key } from '../music/keys';
+import { shuffle } from '../shuffle';
+
+export interface Settings {
+  scramble: boolean;
+  allowRelativeKeys: boolean;
+  hardMode: boolean;
+}
+
+export const DEFAULT_SETTINGS: Settings = {
+  scramble: true,
+  allowRelativeKeys: true,
+  hardMode: false,
+};
+
+export interface KeyEstimate {
+  key: Key;
+  /** Essentia's key strength, from 0 to 1. */
+  confidence: number;
+}
+
+export type Outcome = 'correct' | 'wrong' | 'skipped';
+
+export interface SongResult {
+  trackId: number;
+  title: string;
+  artists: string[];
+  outcome: Outcome;
+  /** Null when skipped, or when hard mode ran out of time. */
+  guess: Key | null;
+  /** Null when skipped. */
+  answer: KeyEstimate | null;
+}
+
+export interface Session {
+  link: string;
+  collectionTitle: string;
+  settings: Settings;
+  trackIds: number[];
+  results: SongResult[];
+}
+
+export interface Score {
+  total: number;
+  complete: number;
+  correct: number;
+  skipped: number;
+}
+
+export function createSession(
+  link: string,
+  collection: Collection,
+  settings: Settings,
+  random: () => number = Math.random,
+): Session {
+  return {
+    link,
+    collectionTitle: collection.title,
+    settings,
+    trackIds: settings.scramble ? shuffle(collection.trackIds, random) : [...collection.trackIds],
+    results: [],
+  };
+}
+
+export function recordResult(session: Session, result: SongResult): Session {
+  return { ...session, results: [...session.results, result] };
+}
+
+export function guessOutcome(guess: Key | null, answer: Key, allowRelativeKeys: boolean): Outcome {
+  return guess && isCorrectGuess(guess, answer, allowRelativeKeys) ? 'correct' : 'wrong';
+}
+
+/** Skipped songs count toward "complete", but never toward "correct". */
+export function getScore(session: Session): Score {
+  const count = (outcome: Outcome) => session.results.filter((r) => r.outcome === outcome).length;
+  return {
+    total: session.trackIds.length,
+    complete: session.results.length,
+    correct: count('correct'),
+    skipped: count('skipped'),
+  };
+}

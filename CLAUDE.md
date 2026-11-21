@@ -40,3 +40,15 @@ Per 6b, links to the web app with a Deezer link as a URL parameter should load s
 Please follow good coding practices (e.g. DRY, KISS, separation of concerns) so I can easily maintain this project.
 Please keep this file and any other documentation up to date.
 Do not commit or push code yourself.
+
+Notes from Claude:
+* Skipped songs count toward the "complete" total.
+* The "correct" and "skipped" scores are out of the songs completed so far.
+* Shared game links carry only the Deezer link parameter, not the toggle states.
+* Only full deezer.com track/album/playlist URLs are supported. Short links (e.g. link.deezer.com) show an error asking for the full URL, because they can't be resolved from the browser.
+* Keys are named with sharps, with the flat equivalent alongside where one exists (e.g. "F# / Gb major").
+* Pages use hash-based routing (e.g. #/play, #/about) so the app works on any static host.
+* The Deezer API is called via JSONP, because it doesn't allow cross-origin fetch requests. Preview MP3s can be fetched directly. If Deezer ever drops JSONP, ask Jonathan before adding a proxy.
+* Deezer preview URLs expire after roughly 15 minutes, so each track's details are fetched right before it plays.
+
+See README.md for commands, project structure and how the app works.

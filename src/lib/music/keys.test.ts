@@ -1,0 +1,34 @@
+import { describe, expect, it } from 'vitest';
+import { ALL_KEYS, isCorrectGuess, keyName, parseKey, relativeKey } from './keys';
+
+describe('keys', () => {
+  it('has 24 keys', () => {
+    expect(ALL_KEYS).toHaveLength(24);
+  });
+
+  it('parses Essentia-style names, including flats', () => {
+    expect(parseKey('C#', 'minor')).toEqual({ tonic: 1, mode: 'minor' });
+    expect(parseKey('Bb', 'major')).toEqual({ tonic: 10, mode: 'major' });
+    expect(parseKey('E♭', 'Major')).toEqual({ tonic: 3, mode: 'major' });
+    expect(() => parseKey('H', 'major')).toThrow();
+  });
+
+  it('names keys with sharps and flats', () => {
+    expect(keyName({ tonic: 0, mode: 'major' })).toBe('C major');
+    expect(keyName({ tonic: 6, mode: 'minor' })).toBe('F♯ / G♭ minor');
+  });
+
+  it('finds relative keys in both directions', () => {
+    expect(relativeKey({ tonic: 0, mode: 'major' })).toEqual({ tonic: 9, mode: 'minor' });
+    expect(relativeKey({ tonic: 9, mode: 'minor' })).toEqual({ tonic: 0, mode: 'major' });
+  });
+
+  it('only accepts relative keys when allowed', () => {
+    const cMajor = { tonic: 0, mode: 'major' } as const;
+    const aMinor = { tonic: 9, mode: 'minor' } as const;
+    expect(isCorrectGuess(cMajor, cMajor, false)).toBe(true);
+    expect(isCorrectGuess(aMinor, cMajor, false)).toBe(false);
+    expect(isCorrectGuess(aMinor, cMajor, true)).toBe(true);
+    expect(isCorrectGuess({ tonic: 0, mode: 'minor' }, cMajor, true)).toBe(false);
+  });
+});
