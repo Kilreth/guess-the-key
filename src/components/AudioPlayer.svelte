@@ -16,7 +16,9 @@
   let needsStart = $state(false);
 
   const canPause = $derived(!locked);
-  const canPlay = $derived(!locked || (!ended && currentTime === 0));
+  // Hard mode can still resume after the browser or OS pauses playback
+  // (e.g. a phone call), but can't replay once the preview has ended.
+  const canPlay = $derived(!locked || !ended);
 
   function formatTime(seconds: number): string {
     const s = Math.floor(seconds);

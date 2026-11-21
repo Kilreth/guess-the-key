@@ -141,7 +141,7 @@
 
   .picks {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
     gap: 0.75rem;
     list-style: none;
     margin: 0;
