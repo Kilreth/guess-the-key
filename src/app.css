@@ -54,6 +54,8 @@
   --radius: 12px;
   --radius-small: 8px;
   --content-width: 880px;
+  /* How strongly the background photo is tinted with the theme's background color */
+  --bg-wash: color-mix(in srgb, var(--bg) 82%, transparent);
 
   /*
    * Vertical spacing that tightens on shorter screens, so the game fits without
@@ -78,6 +80,21 @@
 body {
   margin: 0;
   min-height: 100vh;
+}
+
+/*
+ * Background photo, under a wash of the theme's background color so text stays
+ * readable. A fixed layer behind the page, rather than background-attachment:
+ * fixed, which mobile browsers handle poorly.
+ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(var(--bg-wash), var(--bg-wash)),
+    url('./assets/background.jpg') center / cover;
 }
 
 h1, h2, h3 {

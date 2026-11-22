@@ -32,6 +32,9 @@ Asset paths are relative and routing uses the URL hash, so no server configurati
   colors for dark mode and one for light mode. Components use only these variables, so a
   new color needs adding to both sets. The `--space-y-*` variables set vertical spacing that
   shrinks on shorter screens.
+- **Background photo:** replace `src/assets/background.jpg`. `--bg-wash` in `src/app.css` sets how
+  strongly it's tinted with the theme's background color. Strip camera metadata (e.g. GPS
+  location) from new photos before adding them, and keep the file to a few hundred KB.
 
 ## Project structure
 
@@ -58,6 +61,7 @@ src/
     ui/toasts.svelte.ts   Popup notifications
     ui/theme.svelte.ts    Light/dark theme (follows the system until the user picks one)
   data/picks.json         Jonathan's picks
+  assets/                 Images bundled by Vite (the background photo)
 ```
 
 Pure logic lives in `src/lib` and has unit tests next to it (`*.test.ts`). Components only

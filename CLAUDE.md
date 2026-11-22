@@ -58,6 +58,7 @@ Notes from Claude:
 * Clicking the site title in the nav bar returns to step 1 from anywhere, immediately abandoning any game in progress (its score is discarded). The link and toggles are kept.
 * Jonathan's picks are one row that scrolls sideways (arrow buttons for mouse users), so the setup screen stays short however many picks there are. Returning from a game scrolls the row to the selected pick.
 * On shorter screens, the game screen's vertical spacing, album art and key buttons shrink (see the `--space-y-*` variables in app.css), so a song fits without scrolling on screens down to about 650px tall. Screens about 950px tall and up are unaffected. Phones scroll, and keep full-size key buttons.
+* The site background is a photo (src/assets/background.jpg) under a wash of the theme's background color, so it suits both light and dark mode.
 * A light/dark toggle in the nav bar defaults to the system setting. Picking a theme saves it in the browser; picking the system's own theme clears the saved choice.
 
 See README.md for commands, project structure and how the app works.
