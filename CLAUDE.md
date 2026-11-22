@@ -29,7 +29,7 @@ The game loop is:
 6. A final screen neatly displays the user's score.
   6a. For completeness in screenshots, the original Deezer link should be displayed, as well as the state of any toggles.
   6b. A "Copy game link" button should copy a clipboard link to this web app which lets other users play using the same Deezer link.
-  6c. A "play again" button takes the user back to step 1.
+  6c. A "New game" button takes the user back to step 1.
   6d. A record of each song's result (original key + guessed key) is listed.
   6e. Each listed song has a play button to listen to its preview again.
 

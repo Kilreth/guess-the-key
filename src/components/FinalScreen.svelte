@@ -6,7 +6,7 @@
   import { keyName } from '../lib/music/keys';
   import { buildGameLink } from '../lib/routing';
 
-  let { session, onPlayAgain }: { session: Session; onPlayAgain: () => void } = $props();
+  let { session, onNewGame }: { session: Session; onNewGame: () => void } = $props();
 
   const score = $derived(getScore(session));
   const percent = $derived(score.complete ? Math.round((score.correct / score.complete) * 100) : 0);
@@ -68,7 +68,7 @@
   <SettingsSummary settings={session.settings} />
 
   <div class="actions">
-    <button class="btn btn-primary btn-large" onclick={onPlayAgain}>Play again</button>
+    <button class="btn btn-primary btn-large" onclick={onNewGame}>New game</button>
     <button class="btn btn-large" onclick={copyGameLink}>Copy game link</button>
   </div>
   <p class="copy-status" aria-live="polite">{copyStatus}</p>

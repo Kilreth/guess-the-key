@@ -9,7 +9,7 @@
   type Screen = { name: 'setup' } | { name: 'game'; session: Session } | { name: 'final'; session: Session };
 
   let screen: Screen = $state({ name: 'setup' });
-  // Kept across games so "Play again" starts from the previous choices.
+  // Kept across games so "New game" starts from the previous choices.
   // svelte-ignore state_referenced_locally
   let link = $state(initialLink);
   let settings = $state({ ...DEFAULT_SETTINGS });
@@ -25,5 +25,5 @@
 {:else if screen.name === 'game'}
   <GameScreen session={screen.session} onFinish={(session) => (screen = { name: 'final', session })} />
 {:else}
-  <FinalScreen session={screen.session} onPlayAgain={showSetup} />
+  <FinalScreen session={screen.session} onNewGame={showSetup} />
 {/if}
