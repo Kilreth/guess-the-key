@@ -45,6 +45,7 @@
 
 <style>
   .reveal {
+    --panel-opacity: 100%; /* Solid, so the result reads clearly over the background */
     text-align: center;
     border-color: var(--danger);
     background:

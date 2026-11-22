@@ -60,7 +60,7 @@
    * Panel see-through-ness: 100% is solid. Override on one panel to change just
    * that panel, e.g. `.guess { --panel-opacity: 100%; }`.
    */
-  --panel-opacity: 85%;
+  --panel-opacity: 50%;
   /* Blurs what shows through panels, so their text stays readable */
   --panel-blur: 8px;
 
