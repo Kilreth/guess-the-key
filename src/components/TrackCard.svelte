@@ -7,7 +7,7 @@
 </script>
 
 <article class="card track">
-  <div class="info">
+  <div class="info" class:has-cover={!!track.coverUrl}>
     {#if track.coverUrl}
       <img class="cover" src={track.coverUrl} alt="Album art for {track.albumTitle}" width="200" height="200" />
     {/if}
@@ -26,6 +26,7 @@
 <style>
   .track {
     padding: 0;
+    overflow: hidden; /* Clips the full-bleed cover on phones to the card's corners */
     /* Soft glow behind the cover */
     background:
       radial-gradient(circle at 0% 50%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%),
@@ -84,6 +85,51 @@
     .info {
       flex-direction: column;
       text-align: center;
+    }
+
+    /* Phones: the cover fills a square panel, with the details on top of it. */
+    .info.has-cover {
+      position: relative;
+      aspect-ratio: 1; /* Grows taller if the details need more room */
+      justify-content: flex-end;
+      align-items: stretch;
+      text-align: left;
+      padding: 1.25rem;
+    }
+
+    .has-cover .cover {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    /* Dark gradient behind the details, as on the pick tiles */
+    .info.has-cover::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--image-scrim);
+    }
+
+    .has-cover .details {
+      position: relative;
+      z-index: 1;
+      color: var(--on-image);
+      text-shadow: 0 1px 3px rgb(0 0 0 / 0.6);
+    }
+
+    .has-cover .album {
+      color: var(--on-image);
+      opacity: 0.8;
+    }
+
+    .has-cover .deezer {
+      color: var(--on-image);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
     }
   }
 </style>
