@@ -103,7 +103,16 @@ body {
 body::before {
   content: '';
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  /*
+   * As tall as the screen with the browser's toolbars hidden (lvh), so the layer
+   * doesn't resize, and the photo doesn't jump, as phone toolbars slide in and
+   * out while scrolling. vh is the fallback for older browsers.
+   */
+  height: 100vh;
+  height: 100lvh;
   z-index: -1;
   background:
     linear-gradient(var(--bg-wash), var(--bg-wash)),
