@@ -22,8 +22,8 @@ The game loop is:
 3. Once the user submits their guess, the app displays the answer it calculated, and whether or not the user was right.
   3a. The key confidence score from essentia.js should also be displayed.
   3b. A Next button proceeds to the next song.
-4. The app updates the user's score on display, e.g. 1/10 complete, 1/1 correct.
-  4a. If any songs were unavailable, display an extra score, e.g. 10/10 complete, 9/9 correct, 1 skipped.
+4. The app updates the user's score on display, e.g. song 2/10, 1/1 correct.
+  4a. If any songs were unavailable, display an extra score, e.g. song 10/10, 9/9 correct, 1 skipped.
 5. Repeat from step 2 until all songs have been guessed.
   5a. Song content should be lazy-loaded as each song is encountered. No limit to album or playlist size is needed for now.
 6. A final screen neatly displays the user's score.
@@ -44,7 +44,7 @@ Please keep this file and any other documentation up to date.
 Do not commit or push code yourself.
 
 Notes from Claude:
-* Skipped songs count toward the "complete" total.
+* The in-game "Song" counter shows the song on screen, from 1/10 for the first song to 10/10 for the last. Skipped songs count toward it.
 * The "correct" score is out of the songs played so far, i.e. completed minus skipped. The skipped count is a plain number.
 * Shared game links carry only the Deezer link parameter, not the toggle states.
 * Only full deezer.com track/album/playlist URLs are supported. Short links (e.g. link.deezer.com) show an error asking for the full URL, because they can't be resolved from the browser.

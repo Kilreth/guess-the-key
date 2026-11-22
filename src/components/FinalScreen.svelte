@@ -58,7 +58,7 @@
   <h1 class="score">{score.correct}<span class="muted">/{score.guessed}</span></h1>
   <p class="percent">{percent}% correct</p>
   <p class="breakdown muted">
-    {score.complete}/{score.total} complete · {score.correct}/{score.guessed} correct
+    {score.total} {score.total === 1 ? 'song' : 'songs'} · {score.correct}/{score.guessed} correct
     {#if score.skipped > 0}· {score.skipped} skipped{/if}
   </p>
 

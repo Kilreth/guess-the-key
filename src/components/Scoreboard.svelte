@@ -1,13 +1,14 @@
 <script lang="ts">
   import type { Score } from '../lib/game/session';
 
-  let { score }: { score: Score } = $props();
+  /** `songNumber` is the song on screen, counting from 1. */
+  let { score, songNumber }: { score: Score; songNumber: number } = $props();
 </script>
 
 <dl>
   <div class="panel">
-    <dt>Complete</dt>
-    <dd>{score.complete}/{score.total}</dd>
+    <dt>Song</dt>
+    <dd>{songNumber}/{score.total}</dd>
   </div>
   <div class="panel">
     <dt>Correct</dt>

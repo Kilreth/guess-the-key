@@ -44,7 +44,7 @@
     <p class="eyebrow muted">Now playing from</p>
     <h1>{session.collectionTitle}</h1>
   </div>
-  <Scoreboard score={getScore(session)} />
+  <Scoreboard score={getScore(session)} songNumber={position + 1} />
 </div>
 
 {#key position}
