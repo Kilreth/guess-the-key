@@ -118,7 +118,11 @@
 
 <div class="round">
   {#if track && phase !== 'loading'}
-    <TrackCard {track} />
+    <TrackCard {track}>
+      {#if preview && (phase === 'guessing' || phase === 'revealed')}
+        <AudioPlayer src={preview.audioUrl} locked={settings.hardMode} onEnded={handleEnded} />
+      {/if}
+    </TrackCard>
   {:else}
     <div class="card placeholder" aria-busy="true">
       <div class="spinner" aria-hidden="true"></div>
@@ -132,8 +136,6 @@
       <button class="btn btn-primary" onclick={load}>Try again</button>
     </div>
   {:else if preview && (phase === 'guessing' || phase === 'revealed')}
-    <AudioPlayer src={preview.audioUrl} locked={settings.hardMode} onEnded={handleEnded} />
-
     {#if phase === 'revealed' && result?.answer}
       <RevealPanel {result} answer={result.answer} allowRelativeKeys={settings.allowRelativeKeys} {isLast} {onNext} />
     {:else}

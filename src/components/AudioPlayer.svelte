@@ -47,7 +47,7 @@
   onMount(play);
 </script>
 
-<div class="card player">
+<div class="player">
   <audio
     bind:this={audio}
     {src}
@@ -107,7 +107,6 @@
     display: flex;
     align-items: center;
     gap: 1rem;
-    padding: 1rem 1.25rem;
   }
 
   .play {

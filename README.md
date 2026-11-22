@@ -44,7 +44,7 @@ src/
     PickTile              One of Jonathan's picks, with its cover art
     GameScreen            Steps 2-5: header, scoreboard, current song
     SongRound             One song: load, play, guess, reveal
-    AudioPlayer           Preview playback (locked in hard mode)
+    AudioPlayer           Preview playback, shown along the bottom of the song card (locked in hard mode)
     KeyPicker             The 24-key guess grid (highlights relative pairs)
     RevealPanel           Step 3: answer, confidence, Next
     FinalScreen           Step 6: score, link, toggles, copy link, new game, song replays

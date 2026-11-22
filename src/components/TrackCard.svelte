@@ -1,31 +1,47 @@
 <script lang="ts">
+  import type { Snippet } from 'svelte';
   import type { Track } from '../lib/deezer/api';
 
-  let { track }: { track: Track } = $props();
+  /** `children` spans the bottom of the card, e.g. the audio player. */
+  let { track, children }: { track: Track; children?: Snippet } = $props();
 </script>
 
 <article class="card track">
-  {#if track.coverUrl}
-    <img class="cover" src={track.coverUrl} alt="Album art for {track.albumTitle}" width="200" height="200" />
-  {/if}
-  <div class="details">
-    <h2 class="title">{track.title}</h2>
-    <p class="artists">{track.artists.join(', ')}</p>
-    <p class="album muted">{track.albumTitle}</p>
-    <a class="deezer" href={track.link} target="_blank" rel="noopener noreferrer">Open in Deezer ↗</a>
+  <div class="info">
+    {#if track.coverUrl}
+      <img class="cover" src={track.coverUrl} alt="Album art for {track.albumTitle}" width="200" height="200" />
+    {/if}
+    <div class="details">
+      <h2 class="title">{track.title}</h2>
+      <p class="artists">{track.artists.join(', ')}</p>
+      <p class="album muted">{track.albumTitle}</p>
+      <a class="deezer" href={track.link} target="_blank" rel="noopener noreferrer">Open in Deezer ↗</a>
+    </div>
   </div>
+  {#if children}
+    <div class="footer">{@render children()}</div>
+  {/if}
 </article>
 
 <style>
   .track {
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    padding: 1.25rem;
+    padding: 0;
     /* Soft glow behind the cover */
     background:
       radial-gradient(circle at 0% 50%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%),
       var(--surface);
+  }
+
+  .info {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.25rem;
+  }
+
+  .footer {
+    padding: 1rem 1.25rem;
+    border-top: 1px solid var(--border);
   }
 
   .cover {
@@ -64,7 +80,7 @@
   }
 
   @media (max-width: 520px) {
-    .track {
+    .info {
       flex-direction: column;
       text-align: center;
     }
