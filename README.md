@@ -30,7 +30,8 @@ Asset paths are relative and routing uses the URL hash, so no server configurati
 - **About page:** edit `src/pages/AboutPage.svelte`.
 - **Colors and fonts:** the design tokens are at the top of `src/app.css`, with one set of
   colors for dark mode and one for light mode. Components use only these variables, so a
-  new color needs adding to both sets.
+  new color needs adding to both sets. The `--space-y-*` variables set vertical spacing that
+  shrinks on shorter screens.
 
 ## Project structure
 

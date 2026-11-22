@@ -33,6 +33,6 @@
   main {
     max-width: var(--content-width);
     margin: 0 auto;
-    padding: 2rem 1.25rem 4rem;
+    padding: var(--space-y-xl) 1.25rem 4rem;
   }
 </style>

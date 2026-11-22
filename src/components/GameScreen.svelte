@@ -65,7 +65,7 @@
     align-items: flex-end;
     justify-content: space-between;
     gap: 1rem;
-    margin-bottom: 1.5rem;
+    margin-bottom: var(--space-y-l);
   }
 
   .eyebrow {

@@ -93,7 +93,8 @@
   .key {
     display: grid;
     place-items: center;
-    min-height: 2.75rem;
+    /* Shorter on short screens, down to 2.4rem */
+    min-height: clamp(2.4rem, 4.6vh, 2.75rem);
     padding: 0.25rem 0;
     border-radius: var(--radius-small);
     border: 1px solid var(--border);
@@ -126,6 +127,11 @@
 
     .keys {
       grid-template-columns: repeat(6, 1fr);
+    }
+
+    /* Phones scroll anyway, so keep keys at a comfortable size for fingers. */
+    .key {
+      min-height: 2.75rem;
     }
   }
 </style>

@@ -139,7 +139,7 @@
     {#if phase === 'revealed' && result?.answer}
       <RevealPanel {result} answer={result.answer} allowRelativeKeys={settings.allowRelativeKeys} {isLast} {onNext} />
     {:else}
-      <div class="card">
+      <div class="card guess">
         <KeyPicker bind:selected highlightRelative={settings.allowRelativeKeys} disabled={submitted !== undefined} />
         <div class="actions">
           {#if submitted !== undefined}
@@ -158,7 +158,7 @@
 <style>
   .round {
     display: grid;
-    gap: 1rem;
+    gap: var(--space-y-s);
   }
 
   .placeholder {
@@ -193,10 +193,14 @@
     margin-top: 0;
   }
 
+  .guess {
+    padding-block: var(--space-y-l);
+  }
+
   .actions {
     display: flex;
     justify-content: center;
-    margin-top: 1.25rem;
+    margin-top: var(--space-y-m);
   }
 
   .actions p {

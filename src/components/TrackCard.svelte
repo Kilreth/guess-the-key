@@ -36,17 +36,18 @@
     display: flex;
     align-items: center;
     gap: 1.5rem;
-    padding: 1.25rem;
+    padding: var(--space-y-m) 1.25rem;
   }
 
   .footer {
-    padding: 1rem 1.25rem;
+    padding: var(--space-y-s) 1.25rem;
     border-top: 1px solid var(--border);
   }
 
   .cover {
     flex: none;
-    width: clamp(120px, 28vw, 200px);
+    /* Also shrinks on short screens, reaching full size about 910px tall */
+    width: clamp(120px, min(28vw, 22vh), 200px);
     height: auto;
     aspect-ratio: 1;
     object-fit: cover;
