@@ -195,7 +195,8 @@
 
   .guess {
     padding-block: var(--space-y-l);
-    --panel-opacity: 100%; /* Solid, so the keys read clearly over the background */
+    /* Solid, so the keys read clearly over the background, in a softer color than plain white */
+    background: var(--surface-soft);
   }
 
   .actions {

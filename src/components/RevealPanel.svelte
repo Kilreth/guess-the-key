@@ -45,19 +45,19 @@
 
 <style>
   .reveal {
-    --panel-opacity: 100%; /* Solid, so the result reads clearly over the background */
+    /* Solid (see background), so the result reads clearly over the background photo */
     text-align: center;
     border-color: var(--danger);
     background:
       linear-gradient(180deg, color-mix(in srgb, var(--danger) 10%, transparent), transparent 50%),
-      var(--panel-bg);
+      var(--surface-soft);
   }
 
   .reveal.correct {
     border-color: var(--success);
     background:
       linear-gradient(180deg, color-mix(in srgb, var(--success) 12%, transparent), transparent 50%),
-      var(--panel-bg);
+      var(--surface-soft);
   }
 
   .verdict {
