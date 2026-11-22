@@ -23,6 +23,8 @@
   --toggle-off: #2e3342;
   --toggle-thumb: #eef0f5;
   --shadow: 0 10px 30px rgb(0 0 0 / 0.35);
+  /* Tint over the background photo; see body::before */
+  --bg-wash: color-mix(in srgb, var(--bg) 82%, transparent);
   color-scheme: dark;
 }
 
@@ -33,7 +35,8 @@
   --surface-sunken: #dfe2ec;
   --border: #d6d9e3;
   --text: #161923;
-  --text-muted: #5b6273;
+  /* Dark enough to stay readable over the background photo */
+  --text-muted: #3f4554;
   --accent: #6a5ae0;
   --accent-strong: #5545cc;
   --accent-contrast: #ffffff;
@@ -43,6 +46,8 @@
   --toggle-off: #b8bccb;
   --toggle-thumb: #ffffff;
   --shadow: 0 10px 30px rgb(22 25 35 / 0.12);
+  /* A softer, greyer tint than --bg, so the mostly white photo isn't washed out to white */
+  --bg-wash: color-mix(in srgb, #dfe2ea 72%, transparent);
   color-scheme: light;
 }
 
@@ -54,8 +59,6 @@
   --radius: 12px;
   --radius-small: 8px;
   --content-width: 880px;
-  /* How strongly the background photo is tinted with the theme's background color */
-  --bg-wash: color-mix(in srgb, var(--bg) 82%, transparent);
   /*
    * Panel see-through-ness: 100% is solid. Override on one panel to change just
    * that panel, e.g. `.guess { --panel-opacity: 100%; }`.

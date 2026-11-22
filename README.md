@@ -36,8 +36,8 @@ Asset paths are relative and routing uses the URL hash, so no server configurati
   apply to every panel: anything with the `card` or `panel` class. To change one panel only,
   set `--panel-opacity` in that component's styles, e.g. `.guess { --panel-opacity: 100%; }`.
   A panel with its own background (e.g. a gradient on top) should end it with `var(--panel-bg)`.
-- **Background photo:** replace `src/assets/background.jpg`. `--bg-wash` in `src/app.css` sets how
-  strongly it's tinted with the theme's background color. Strip camera metadata (e.g. GPS
+- **Background photo:** replace `src/assets/background.jpg`. `--bg-wash` in `src/app.css` sets the
+  tint over it, separately for dark and light mode. Strip camera metadata (e.g. GPS
   location) from new photos before adding them, and keep the file to a few hundred KB.
 
 ## Project structure
