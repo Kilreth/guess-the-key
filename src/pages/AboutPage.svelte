@@ -1,5 +1,13 @@
 <article class="card about">
-  <h1>About</h1>
+  <h2>How does this app work?</h2>
+
+  <p>
+    Song previews are streamed for free from Deezer.<br />
+    Each answer is determined using the essentia.js library, which analyses the song preview.<br />
+    Accuracy isn't guaranteed, especially when a song has multiple keys or chord choices outside of key.
+  </p>
+
+  <h1>About Me</h1>
 
   <p>
     Hello, I'm Jonathan. I'm an engineer in my professional time and a music producer in my free time.<br />

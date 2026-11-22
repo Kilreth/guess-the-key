@@ -39,7 +39,7 @@
 
 <section class="intro">
   <h1>Guess the Key</h1>
-  <p class="muted">Listen to 30-second previews from Deezer and name the musical key of each song.</p>
+  <p class="muted">Listen to teasers of your favourite songs, and name the musical key of each one.</p>
 </section>
 
 <!-- novalidate: parseDeezerLink gives friendlier errors than the browser's URL check. -->
@@ -50,7 +50,7 @@
       id="deezer-link"
       type="url"
       inputmode="url"
-      placeholder="https://www.deezer.com/album/302127"
+      placeholder="https://www.deezer.com/album/..."
       bind:value={link}
       aria-invalid={error ? 'true' : undefined}
       aria-describedby={error ? 'link-error' : undefined}
