@@ -96,6 +96,8 @@
       outcome: guessOutcome(submitted, estimate.key, settings.allowRelativeKeys),
       guess: submitted,
       answer: estimate,
+      // From here on the result owns the preview, so the final screen can replay it.
+      audioUrl: preview?.audioUrl,
     };
     phase = 'revealed';
     onResult(result);
@@ -109,7 +111,8 @@
   onMount(load);
   onDestroy(() => {
     loadCount++;
-    preview?.release();
+    // Once revealed, the preview belongs to the result (see revealIfReady).
+    if (!result) preview?.release();
   });
 </script>
 

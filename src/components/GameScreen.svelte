@@ -1,6 +1,8 @@
 <script lang="ts">
+  import { onDestroy } from 'svelte';
   import Scoreboard from './Scoreboard.svelte';
   import SongRound from './SongRound.svelte';
+  import { releasePreviews } from '../lib/audio/preview';
   import type { Track } from '../lib/deezer/api';
   import { getScore, recordResult, type Session, type SongResult } from '../lib/game/session';
   import { showToast } from '../lib/ui/toasts.svelte';
@@ -11,15 +13,24 @@
   let session = $state(initialSession);
   /** Index of the song on screen. Can lag results by one while a result is shown. */
   let position = $state(0);
+  /** Once finished, the final screen takes over the kept previews. */
+  let finished = false;
 
   function record(result: SongResult) {
     session = recordResult(session, result);
   }
 
   function next() {
-    if (position + 1 >= session.trackIds.length) onFinish(session);
-    else position += 1;
+    if (position + 1 >= session.trackIds.length) {
+      finished = true;
+      onFinish(session);
+    } else position += 1;
   }
+
+  // An abandoned game's previews are no longer needed.
+  onDestroy(() => {
+    if (!finished) releasePreviews(session.results);
+  });
 
   function skip(track: Track) {
     showToast(`Skipped "${track.title}" by ${track.artists.join(', ')}: Deezer has no preview for it.`);

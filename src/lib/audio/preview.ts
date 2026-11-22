@@ -33,6 +33,11 @@ export async function loadPreview(previewUrl: string): Promise<LoadedPreview> {
   return { audioUrl, analysis, release: () => URL.revokeObjectURL(audioUrl) };
 }
 
+/** Frees the previews kept on a game's results (see SongResult.audioUrl). */
+export function releasePreviews(results: readonly { audioUrl?: string }[]): void {
+  for (const { audioUrl } of results) if (audioUrl) URL.revokeObjectURL(audioUrl);
+}
+
 async function decodeToMono(bytes: ArrayBuffer): Promise<Float32Array> {
   // An OfflineAudioContext decodes and resamples without needing user interaction.
   const context = new OfflineAudioContext(1, 1, ANALYSIS_SAMPLE_RATE);

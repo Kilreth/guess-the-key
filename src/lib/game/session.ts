@@ -36,6 +36,11 @@ export interface SongResult {
   guess: Key | null;
   /** Null when skipped. */
   answer: KeyEstimate | null;
+  /**
+   * Object URL of the downloaded preview, kept so the final screen can replay
+   * it. Absent when skipped. Free with releasePreviews() when done.
+   */
+  audioUrl?: string;
 }
 
 export interface Session {

@@ -31,6 +31,7 @@ The game loop is:
   6b. A "Copy game link" button should copy a clipboard link to this web app which lets other users play using the same Deezer link.
   6c. A "play again" button takes the user back to step 1.
   6d. A record of each song's result (original key + guessed key) is listed.
+  6e. Each listed song has a play button to listen to its preview again.
 
 The navigation bar should have multiple pages:
 * A Play tab containing the game.
@@ -52,6 +53,7 @@ Notes from Claude:
 * Pages use hash-based routing (e.g. #/play, #/about) so the app works on any static host.
 * The Deezer API is called via JSONP, because it doesn't allow cross-origin fetch requests. Preview MP3s can be fetched directly. If Deezer ever drops JSONP, ask Jonathan before adding a proxy.
 * Deezer preview URLs expire after roughly 15 minutes, so each track's details are fetched right before it plays.
+* Downloaded previews are kept in memory for the whole game (on each song's result) so the final screen can replay them without re-downloading. They're freed when the final screen closes, or when a game is abandoned. Only one replay plays at a time.
 * Switching to another tab (e.g. About) keeps the Play tab running in the background: a game in progress keeps playing, and the link box keeps its contents.
 * Clicking the site title in the nav bar returns to step 1 from anywhere, immediately abandoning any game in progress (its score is discarded). The link and toggles are kept.
 * A light/dark toggle in the nav bar defaults to the system setting. Picking a theme saves it in the browser; picking the system's own theme clears the saved choice.

@@ -46,7 +46,7 @@ src/
     AudioPlayer           Preview playback (locked in hard mode)
     KeyPicker             The 24-key guess grid (highlights relative pairs)
     RevealPanel           Step 3: answer, confidence, Next
-    FinalScreen           Step 6: score, link, toggles, copy link, play again
+    FinalScreen           Step 6: score, link, toggles, copy link, play again, song replays
   lib/
     deezer/               Link parsing, JSONP client, Deezer API
     audio/                Preview download, decoding, key analysis worker
@@ -67,7 +67,9 @@ handle display and user input.
    Album and playlist track IDs are loaded up front, 100 per request. Each track's details are
    fetched right before it plays, because preview URLs expire after about 15 minutes.
 2. **Audio.** `lib/audio/preview.ts` downloads each preview once. The same bytes feed the
-   `<audio>` player (via an object URL) and the key analysis.
+   `<audio>` player (via an object URL) and the key analysis. Once a song is revealed, its
+   object URL moves onto the song's result so the final screen can replay it; the final
+   screen (or an abandoned game) frees them all with `releasePreviews()`.
 3. **Key detection.** The preview is decoded to mono at 44.1 kHz and sent to
    `lib/audio/keyWorker.ts`, which runs Essentia's `KeyExtractor` in a web worker so playback
    doesn't stutter. The key profile is the `KEY_PROFILE` constant in that file. Essentia's
