@@ -5,6 +5,11 @@
     "link": "https://www.deezer.com/en/album/556294552"
   },
   {
+    "name": "What Happened To The Heart?",
+    "description": "AURORA",
+    "link": "https://www.deezer.com/en/album/566219911"
+  },
+  {
     "name": "Beneath the Skin",
     "description": "Of Monsters and Men",
     "link": "https://www.deezer.com/en/album/10474030"
@@ -30,6 +35,16 @@
     "link": "https://www.deezer.com/en/album/1352749"
   },
   {
+    "name": "Glimmer of Agune",
+    "description": "Hagali",
+    "link": "https://www.deezer.com/en/album/1125122922"
+  },
+  {
+    "name": "Elma",
+    "description": "Yorushika",
+    "link": "https://www.deezer.com/en/album/108509652"
+  },
+  {
     "name": "Alter Ego",
     "description": "EGOIST",
     "link": "https://www.deezer.com/en/album/151904532"
@@ -43,10 +58,5 @@
     "name": "Mashou no Kamatoto (魔性のカマトト)",
     "description": "Maigo Hanyuu",
     "link": "https://www.deezer.com/en/album/263190472"
-  },
-  {
-    "name": "Chou no Arika (蝶ノ在リ処)",
-    "description": "arcane753",
-    "link": "https://www.deezer.com/en/album/599402142"
   }
 ]
