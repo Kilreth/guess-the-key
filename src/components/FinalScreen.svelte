@@ -96,7 +96,7 @@
             {/if}
           </button>
         {:else}
-          <span aria-hidden="true"></span>
+          <span class="replay-slot" aria-hidden="true"></span>
         {/if}
         <span class="song">
           <strong>{result.title}</strong>
@@ -236,5 +236,27 @@
 
   .keys {
     text-align: right;
+  }
+
+  /* Narrow screens: keys go under the song, so titles and artists get the full width. */
+  @media (max-width: 520px) {
+    li {
+      grid-template-columns: 1.75rem 2rem minmax(0, 1fr);
+      row-gap: 0.2rem;
+    }
+
+    .mark,
+    .replay,
+    .replay-slot {
+      grid-row: span 2;
+    }
+
+    .keys {
+      grid-column: 3;
+      flex-direction: row;
+      flex-wrap: wrap;
+      column-gap: 0.6rem;
+      text-align: left;
+    }
   }
 </style>
