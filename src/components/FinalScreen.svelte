@@ -9,7 +9,7 @@
   let { session, onNewGame }: { session: Session; onNewGame: () => void } = $props();
 
   const score = $derived(getScore(session));
-  const percent = $derived(score.complete ? Math.round((score.correct / score.complete) * 100) : 0);
+  const percent = $derived(score.guessed ? Math.round((score.correct / score.guessed) * 100) : 0);
   const OUTCOME_LABELS: Record<Outcome, string> = { correct: '✓', wrong: '✗', skipped: '–' };
 
   let copyStatus = $state('');
@@ -55,11 +55,11 @@
 
 <section class="card final">
   <p class="eyebrow muted">Final score</p>
-  <h1 class="score">{score.correct}<span class="muted">/{score.complete}</span></h1>
+  <h1 class="score">{score.correct}<span class="muted">/{score.guessed}</span></h1>
   <p class="percent">{percent}% correct</p>
   <p class="breakdown muted">
-    {score.complete}/{score.total} complete · {score.correct}/{score.complete} correct
-    {#if score.skipped > 0}· {score.skipped}/{score.complete} skipped{/if}
+    {score.complete}/{score.total} complete · {score.correct}/{score.guessed} correct
+    {#if score.skipped > 0}· {score.skipped} skipped{/if}
   </p>
 
   <h2 class="collection">{session.collectionTitle}</h2>

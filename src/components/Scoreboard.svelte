@@ -11,12 +11,12 @@
   </div>
   <div class="panel">
     <dt>Correct</dt>
-    <dd>{score.correct}/{score.complete}</dd>
+    <dd>{score.correct}/{score.guessed}</dd>
   </div>
   {#if score.skipped > 0}
     <div class="panel">
       <dt>Skipped</dt>
-      <dd>{score.skipped}/{score.complete}</dd>
+      <dd>{score.skipped}</dd>
     </div>
   {/if}
 </dl>

@@ -53,7 +53,10 @@ export interface Session {
 
 export interface Score {
   total: number;
+  /** Songs finished so far, including skipped ones. */
   complete: number;
+  /** Songs finished so far that were actually played: complete minus skipped. "Correct" is out of this. */
+  guessed: number;
   correct: number;
   skipped: number;
 }
@@ -89,13 +92,16 @@ export function guessName(guess: Key, allowRelativeKeys: boolean): string {
   return allowRelativeKeys ? relativePairName(guess) : keyName(guess);
 }
 
-/** Skipped songs count toward "complete", but never toward "correct". */
+/** Skipped songs count toward "complete", but not toward "correct" or its total. */
 export function getScore(session: Session): Score {
   const count = (outcome: Outcome) => session.results.filter((r) => r.outcome === outcome).length;
+  const complete = session.results.length;
+  const skipped = count('skipped');
   return {
     total: session.trackIds.length,
-    complete: session.results.length,
+    complete,
+    guessed: complete - skipped,
     correct: count('correct'),
-    skipped: count('skipped'),
+    skipped,
   };
 }

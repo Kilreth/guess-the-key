@@ -19,12 +19,12 @@ describe('session', () => {
     expect([...session.trackIds].sort()).toEqual([1, 2, 3, 4]);
   });
 
-  it('counts skipped songs as complete but not correct', () => {
+  it('counts skipped songs as complete, but leaves them out of correct and its total', () => {
     let session = createSession('link', collection, DEFAULT_SETTINGS);
     session = recordResult(session, result('correct'));
     session = recordResult(session, result('skipped'));
     session = recordResult(session, result('wrong'));
-    expect(getScore(session)).toEqual({ total: 4, complete: 3, correct: 1, skipped: 1 });
+    expect(getScore(session)).toEqual({ total: 4, complete: 3, guessed: 2, correct: 1, skipped: 1 });
   });
 
   it('names a guess as a relative pair only when relative keys are allowed', () => {
