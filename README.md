@@ -40,6 +40,7 @@ src/
   pages/                  One component per nav tab (Play, About)
   components/             UI components
     SetupScreen           Step 1: link, picks, toggles
+    PicksRow              Jonathan's picks as one sideways-scrolling row, with arrow buttons
     PickTile              One of Jonathan's picks, with its cover art
     GameScreen            Steps 2-5: header, scoreboard, current song
     SongRound             One song: load, play, guess, reveal

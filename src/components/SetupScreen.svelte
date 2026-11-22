@@ -1,5 +1,5 @@
 <script lang="ts">
-  import PickTile from './PickTile.svelte';
+  import PicksRow from './PicksRow.svelte';
   import Toggle from './Toggle.svelte';
   import { fetchCollection } from '../lib/deezer/api';
   import { parseDeezerLink } from '../lib/deezer/links';
@@ -61,21 +61,14 @@
   {/if}
 
   {#if PICKS.length}
-    <h2 class="field-label">Jonathan's picks</h2>
-    <ul class="picks">
-      {#each PICKS as pick (pick.link)}
-        <li>
-          <PickTile
-            {pick}
-            selected={pick.link === link.trim()}
-            onSelect={() => {
-              link = pick.link;
-              error = '';
-            }}
-          />
-        </li>
-      {/each}
-    </ul>
+    <PicksRow
+      picks={PICKS}
+      selectedLink={link.trim()}
+      onSelect={(pick) => {
+        link = pick.link;
+        error = '';
+      }}
+    />
   {/if}
 
   <div class="toggles">
@@ -129,25 +122,6 @@
     color: var(--danger);
     margin: 0.5rem 0 0;
     font-size: 0.9rem;
-  }
-
-  h2.field-label {
-    margin-top: 1.75rem;
-  }
-
-  .picks {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-    gap: 0.75rem;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  @media (max-width: 520px) {
-    .picks {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
   }
 
   .toggles {
