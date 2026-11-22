@@ -49,14 +49,14 @@
     border-color: var(--danger);
     background:
       linear-gradient(180deg, color-mix(in srgb, var(--danger) 10%, transparent), transparent 50%),
-      var(--surface);
+      var(--panel-bg);
   }
 
   .reveal.correct {
     border-color: var(--success);
     background:
       linear-gradient(180deg, color-mix(in srgb, var(--success) 12%, transparent), transparent 50%),
-      var(--surface);
+      var(--panel-bg);
   }
 
   .verdict {

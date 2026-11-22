@@ -5,16 +5,16 @@
 </script>
 
 <dl>
-  <div>
+  <div class="panel">
     <dt>Complete</dt>
     <dd>{score.complete}/{score.total}</dd>
   </div>
-  <div>
+  <div class="panel">
     <dt>Correct</dt>
     <dd>{score.correct}/{score.complete}</dd>
   </div>
   {#if score.skipped > 0}
-    <div>
+    <div class="panel">
       <dt>Skipped</dt>
       <dd>{score.skipped}/{score.complete}</dd>
     </div>
@@ -29,7 +29,6 @@
   }
 
   div {
-    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-small);
     padding: 0.4rem 0.9rem;

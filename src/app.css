@@ -56,6 +56,13 @@
   --content-width: 880px;
   /* How strongly the background photo is tinted with the theme's background color */
   --bg-wash: color-mix(in srgb, var(--bg) 82%, transparent);
+  /*
+   * Panel see-through-ness: 100% is solid. Override on one panel to change just
+   * that panel, e.g. `.guess { --panel-opacity: 100%; }`.
+   */
+  --panel-opacity: 85%;
+  /* Blurs what shows through panels, so their text stays readable */
+  --panel-blur: 8px;
 
   /*
    * Vertical spacing that tightens on shorter screens, so the game fits without
@@ -151,8 +158,20 @@ button:disabled {
   font-size: 1.05rem;
 }
 
+/*
+ * Panels: every .card, plus .panel for panel-like elements that aren't cards.
+ * Use var(--panel-bg) instead of var(--surface) when a panel layers its own
+ * background, e.g. a gradient on top.
+ */
+.card,
+.panel {
+  --panel-bg: color-mix(in srgb, var(--surface) var(--panel-opacity), transparent);
+  background: var(--panel-bg);
+  -webkit-backdrop-filter: blur(var(--panel-blur));
+  backdrop-filter: blur(var(--panel-blur));
+}
+
 .card {
-  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 1.5rem;

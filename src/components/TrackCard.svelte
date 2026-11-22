@@ -30,7 +30,7 @@
     /* Soft glow behind the cover */
     background:
       radial-gradient(circle at 0% 50%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%),
-      var(--surface);
+      var(--panel-bg);
   }
 
   .info {

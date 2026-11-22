@@ -59,6 +59,7 @@ Notes from Claude:
 * Jonathan's picks are one row that scrolls sideways (arrow buttons for mouse users), so the setup screen stays short however many picks there are. Returning from a game scrolls the row to the selected pick.
 * On shorter screens, the game screen's vertical spacing, album art and key buttons shrink (see the `--space-y-*` variables in app.css), so a song fits without scrolling on screens down to about 650px tall. Screens about 950px tall and up are unaffected. Phones scroll, and keep full-size key buttons.
 * The site background is a photo (src/assets/background.jpg) under a wash of the theme's background color, so it suits both light and dark mode.
+* Panels (`.card`, and `.panel` for the score boxes) are slightly see-through over the background, with the photo blurred behind them. One shared setting controls all of them for now; individual panels can override it.
 * A light/dark toggle in the nav bar defaults to the system setting. Picking a theme saves it in the browser; picking the system's own theme clears the saved choice.
 
 See README.md for commands, project structure and how the app works.
