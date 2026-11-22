@@ -57,10 +57,9 @@
   <p class="eyebrow muted">Final score</p>
   <h1 class="score">{score.correct}<span class="muted">/{score.guessed}</span></h1>
   <p class="percent">{percent}% correct</p>
-  <p class="breakdown muted">
-    {score.total} {score.total === 1 ? 'song' : 'songs'} · {score.correct}/{score.guessed} correct
-    {#if score.skipped > 0}· {score.skipped} skipped{/if}
-  </p>
+  {#if score.skipped > 0}
+    <p class="skip-count muted">{score.skipped} skipped</p>
+  {/if}
 
   <h2 class="collection">{session.collectionTitle}</h2>
   <p class="link"><a href={session.link} target="_blank" rel="noopener noreferrer">{session.link}</a></p>
@@ -143,12 +142,13 @@
     color: var(--accent-strong);
   }
 
-  .breakdown {
-    margin: 0.25rem 0 1.5rem;
+  .skip-count {
+    margin: 0.25rem 0 0;
   }
 
   .collection {
     font-size: 1.25rem;
+    margin-top: 1.5rem;
     margin-bottom: 0.25rem;
   }
 
