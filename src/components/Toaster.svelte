@@ -20,7 +20,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
-    width: min(92vw, 460px);
+    width: min(92vw, 28.75rem);
     z-index: 20;
   }
 

@@ -111,8 +111,8 @@
 
   .play {
     flex: none;
-    width: 52px;
-    height: 52px;
+    width: 3.25rem;
+    height: 3.25rem;
     border-radius: 50%;
     border: none;
     background: var(--accent);
@@ -121,8 +121,8 @@
   }
 
   .play svg {
-    width: 26px;
-    height: 26px;
+    width: 1.625rem;
+    height: 1.625rem;
     fill: var(--accent-contrast);
   }
 

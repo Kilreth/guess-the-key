@@ -34,7 +34,7 @@
     border-radius: var(--radius-small);
     padding: 0.4rem 0.9rem;
     text-align: center;
-    min-width: 84px;
+    min-width: 5.25rem;
   }
 
   dt {

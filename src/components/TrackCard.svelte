@@ -48,7 +48,7 @@
   .cover {
     flex: none;
     /* Also shrinks on short screens, reaching full size about 910px tall */
-    width: clamp(120px, min(28vw, 22vh), 200px);
+    width: clamp(7.5rem, min(28vw, 22vh), 12.5rem);
     height: auto;
     aspect-ratio: 1;
     object-fit: cover;

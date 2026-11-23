@@ -73,7 +73,7 @@
 
 <style>
   .about {
-    max-width: 680px;
+    max-width: 42.5rem;
     margin: 0 auto;
     padding: clamp(1.5rem, 4vw, 2.5rem);
   }

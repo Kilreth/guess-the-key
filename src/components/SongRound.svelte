@@ -166,12 +166,12 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 220px;
+    min-height: 13.75rem;
   }
 
   .spinner {
-    width: 36px;
-    height: 36px;
+    width: 2.25rem;
+    height: 2.25rem;
     border: 3px solid var(--border);
     border-top-color: var(--accent);
     border-radius: 50%;

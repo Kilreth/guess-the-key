@@ -114,7 +114,7 @@
     position: relative; /* offsetParent for the initial scroll */
     display: grid;
     grid-auto-flow: column;
-    grid-auto-columns: 170px;
+    grid-auto-columns: 10.625rem;
     gap: var(--gap);
     overflow-x: auto;
     overscroll-behavior-x: contain;

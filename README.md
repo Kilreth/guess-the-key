@@ -32,6 +32,11 @@ Asset paths are relative and routing uses the URL hash, so no server configurati
   colors for dark mode and one for light mode. Components use only these variables, so a
   new color needs adding to both sets. The `--space-y-*` variables set vertical spacing that
   shrinks on shorter screens.
+- **Scaling on large screens:** the root `font-size` in `src/app.css` grows with the screen
+  (up to 135%), and everything sized in rem grows with it, so size new components in rem.
+  `--game-fit-height` is the screen height the game screen fills (update it if the game
+  screen gets much taller or shorter), and `--game-top-share` is how much of any spare room
+  goes above it (0.5 = centered).
 - **Panel transparency:** `--panel-opacity` (100% = solid) and `--panel-blur` in `src/app.css`
   apply to every panel: anything with the `card` or `panel` class. To change one panel only,
   set `--panel-opacity` in that component's styles, e.g. `.guess { --panel-opacity: 100%; }`.

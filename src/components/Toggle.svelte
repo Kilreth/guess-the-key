@@ -32,8 +32,8 @@
 
   .track {
     flex: none;
-    width: 42px;
-    height: 24px;
+    width: 2.625rem;
+    height: 1.5rem;
     border-radius: 999px;
     background: var(--toggle-off);
     position: relative;
@@ -43,10 +43,10 @@
 
   .thumb {
     position: absolute;
-    top: 3px;
-    left: 3px;
-    width: 18px;
-    height: 18px;
+    top: 0.1875rem;
+    left: 0.1875rem;
+    width: 1.125rem;
+    height: 1.125rem;
     border-radius: 50%;
     background: var(--toggle-thumb);
     box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
@@ -58,7 +58,7 @@
   }
 
   input:checked + .track .thumb {
-    transform: translateX(18px);
+    transform: translateX(1.125rem);
   }
 
   input:focus-visible + .track {

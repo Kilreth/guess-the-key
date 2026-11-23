@@ -73,7 +73,7 @@
 
   dl {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(9.375rem, 1fr));
     gap: 1rem;
     margin: 0 0 1.5rem;
   }

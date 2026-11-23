@@ -59,9 +59,9 @@
   --on-image: #ffffff;
   --image-scrim: linear-gradient(180deg, transparent 20%, rgb(0 0 0 / 0.55) 55%, rgb(0 0 0 / 0.88) 100%);
 
-  --radius: 12px;
-  --radius-small: 8px;
-  --content-width: 880px;
+  --radius: 0.75rem;
+  --radius-small: 0.5rem;
+  --content-width: 55rem;
   /*
    * Panel see-through-ness: 100% is solid. Override on one panel to change just
    * that panel, e.g. `.guess { --panel-opacity: 100%; }`.
@@ -72,12 +72,34 @@
 
   /*
    * Vertical spacing that tightens on shorter screens, so the game fits without
-   * scrolling. Each reaches its full size on screens about 950px tall.
+   * scrolling. Each reaches its full size on screens about 950px tall (and, as they're
+   * in rem, grows with the UI scale above that; see font-size below).
    */
   --space-y-s: clamp(0.5rem, 1.7vh, 1rem);
   --space-y-m: clamp(0.75rem, 2.1vh, 1.25rem);
   --space-y-l: clamp(1rem, 2.5vh, 1.5rem);
   --space-y-xl: clamp(1rem, 3.4vh, 2rem);
+  /*
+   * On screens taller than the game needs, even at the largest UI scale, the game
+   * screen moves down: --game-top-share of the spare room goes above it (0.5 would
+   * center it; a little higher looks more natural). --game-fit-height is the screen
+   * height the game fills at full size; it's in rem so it grows with the UI scale.
+   * See GameScreen.svelte.
+   */
+  --game-fit-height: 51.25rem;
+  --game-top-share: 0.4;
+
+  /*
+   * UI scale. Sizes are in rem, so the root font size scales the whole UI: text,
+   * components and spacing. It grows with the screen, by whichever of height or
+   * width runs out first, so the game still fits: 1.684vh is 16px on a screen 950px
+   * tall (where the game first shows at full size), and 1.391vw is 16px on a screen
+   * 1150px wide (room for the content width plus side margins). It never goes below
+   * the browser's own font size (100%), so phones and laptops are unaffected, and
+   * stops at 135%, after which the extra room goes around the game instead.
+   * Media queries ignore this: they're in px of the screen.
+   */
+  font-size: clamp(100%, min(1.684vh, 1.391vw), 135%);
 
   font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.5;

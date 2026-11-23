@@ -44,6 +44,11 @@
     justify-content: space-between;
   }
 
+  .brand img {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
   .brand {
     display: flex;
     align-items: center;

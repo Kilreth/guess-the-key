@@ -39,26 +39,41 @@
   }
 </script>
 
-<div class="header">
-  <div>
-    <p class="eyebrow muted">Now playing from</p>
-    <h1>{session.collectionTitle}</h1>
+<div class="game">
+  <div class="header">
+    <div>
+      <p class="eyebrow muted">Now playing from</p>
+      <h1>{session.collectionTitle}</h1>
+    </div>
+    <Scoreboard score={getScore(session)} songNumber={position + 1} />
   </div>
-  <Scoreboard score={getScore(session)} songNumber={position + 1} />
+
+  {#key position}
+    <SongRound
+      trackId={session.trackIds[position]}
+      settings={session.settings}
+      isLast={position + 1 >= session.trackIds.length}
+      onResult={record}
+      onNext={next}
+      onSkip={skip}
+    />
+  {/key}
 </div>
 
-{#key position}
-  <SongRound
-    trackId={session.trackIds[position]}
-    settings={session.settings}
-    isLast={position + 1 >= session.trackIds.length}
-    onResult={record}
-    onNext={next}
-    onSkip={skip}
-  />
-{/key}
-
 <style>
+  /*
+   * On screens taller than the game needs (see --game-fit-height in app.css), move
+   * it down, leaving --game-top-share of the spare room above it. The offset depends
+   * only on the screen, not on what's showing, so the game doesn't jump between
+   * songs or phases. Phone-width layouts are taller and scroll, so they're left alone.
+   */
+  @media (min-width: 641px) {
+    .game {
+      padding-top: max(0px, (100vh - var(--game-fit-height)) * var(--game-top-share));
+      padding-top: max(0px, (100svh - var(--game-fit-height)) * var(--game-top-share));
+    }
+  }
+
   .header {
     display: flex;
     flex-wrap: wrap;

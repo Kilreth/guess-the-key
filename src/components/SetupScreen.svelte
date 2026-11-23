@@ -134,6 +134,6 @@
 
   .start {
     align-self: center;
-    min-width: 220px;
+    min-width: 13.75rem;
   }
 </style>
