@@ -96,10 +96,11 @@
    * tall (where the game first shows at full size), and 1.391vw is 16px on a screen
    * 1150px wide (room for the content width plus side margins). It never goes below
    * the browser's own font size (100%), so phones and laptops are unaffected, and
-   * stops at 135%, after which the extra room goes around the game instead.
+   * stops at 200% (for TVs and other very large screens), after which the extra
+   * room goes around the game instead.
    * Media queries ignore this: they're in px of the screen.
    */
-  font-size: clamp(100%, min(1.684vh, 1.391vw), 135%);
+  font-size: clamp(100%, min(1.684vh, 1.391vw), 200%);
 
   font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.5;
