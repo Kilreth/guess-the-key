@@ -79,9 +79,9 @@
   }
 
   dt {
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+    font-size: 0.95rem;
+    font-family: var(--font-serif);
+    line-height: 1.2;
     color: var(--text-muted);
   }
 

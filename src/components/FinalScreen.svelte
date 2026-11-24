@@ -124,9 +124,9 @@
 
   .eyebrow {
     margin: 0;
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+    font-size: 1rem;
+    font-family: var(--font-serif);
+    line-height: 1.2;
   }
 
   .score {

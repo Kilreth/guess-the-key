@@ -78,10 +78,10 @@
   }
 
   .mode {
-    font-size: 0.85rem;
+    font-size: 1.05rem;
     color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    font-family: var(--font-serif);
+    line-height: 1.2;
   }
 
   .keys {

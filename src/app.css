@@ -59,6 +59,9 @@
   --on-image: #ffffff;
   --image-scrim: linear-gradient(180deg, transparent 20%, rgb(0 0 0 / 0.55) 55%, rgb(0 0 0 / 0.88) 100%);
 
+  /* Small labels (e.g. "Now playing from", "Detected key") */
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+
   --radius: 0.75rem;
   --radius-small: 0.5rem;
   --content-width: 55rem;

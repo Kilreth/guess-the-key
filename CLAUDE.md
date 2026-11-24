@@ -62,6 +62,7 @@ Notes from Claude:
 * On screens taller than the game needs even at full scale (above `--game-fit-height`), the game screen moves down, slightly above the middle: about 40% of the spare room above it and 60% below (`--game-top-share`). The offset depends only on the screen, so the game doesn't jump between songs or phases. Phone-width layouts (640px wide and under) aren't moved.
 * The site background is a photo (src/assets/background.jpg) under a wash of the theme's background color, so it suits both light and dark mode.
 * Panels (`.card`, and `.panel` for the score boxes) are slightly see-through over the background, with the photo blurred behind them. One shared setting controls all of them for now; individual panels can override it.
+* Small labels (e.g. "Now playing from", "Detected key", the scoreboard headings) use normal casing in a serif font (`--font-serif` in app.css), not all caps.
 * A light/dark toggle in the nav bar defaults to the system setting. Picking a theme saves it in the browser; picking the system's own theme clears the saved choice.
 
 See README.md for commands, project structure and how the app works.
