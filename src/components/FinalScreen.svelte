@@ -54,7 +54,7 @@
 </script>
 
 <section class="card final">
-  <p class="eyebrow muted">Final score</p>
+  <p class="eyebrow muted">You guessed</p>
   <h1 class="score">{score.correct}<span class="muted">/{score.guessed}</span></h1>
   <p class="percent">{percent}% correct</p>
   {#if score.skipped > 0}
