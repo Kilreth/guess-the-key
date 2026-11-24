@@ -64,6 +64,7 @@ Notes from Claude:
 * Panels (`.card`, and `.panel` for the score boxes) are slightly see-through over the background, with the photo blurred behind them. One shared setting controls all of them for now; individual panels can override it.
 * The nav bar text and small labels (e.g. "Now playing from", "Detected key", the scoreboard headings) use normal casing in a serif italic (Source Serif 4, `--font-serif` in app.css), not all caps.
 * The UI uses the system's own font (Segoe UI on Windows, San Francisco on Apple devices). The label font, Source Serif 4 Italic, is bundled in src/assets/fonts so every device shows it. Only its Latin characters are included; anything else falls back to a system font.
+* The site icons in public/ come from favicon.io and are round, except apple-touch-icon.png, which stays a full square: iOS rounds home-screen icons itself and fills see-through corners with black. The nav bar logo uses android-chrome-192x192.png.
 * A light/dark toggle in the nav bar defaults to the system setting. Picking a theme saves it in the browser; picking the system's own theme clears the saved choice.
 
 See README.md for commands, project structure and how the app works.

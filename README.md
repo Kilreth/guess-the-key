@@ -71,6 +71,8 @@ src/
     ui/theme.svelte.ts    Light/dark theme (follows the system until the user picks one)
   data/picks.json         Jonathan's picks
   assets/                 Images and fonts bundled by Vite (background photo, fonts/)
+public/                   Copied as-is into the site: site icons (favicon.ico, PNGs,
+                          site.webmanifest); the nav bar logo uses android-chrome-192x192.png
 ```
 
 Pure logic lives in `src/lib` and has unit tests next to it (`*.test.ts`). Components only

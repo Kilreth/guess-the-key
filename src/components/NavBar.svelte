@@ -9,7 +9,7 @@
 <header>
   <nav>
     <a class="brand" href={pageHref('play')} onclick={onHome}>
-      <img src="./favicon.svg" alt="" width="28" height="28" />
+      <img src="./android-chrome-192x192.png" alt="" width="28" height="28" />
       Guess the Key
     </a>
     <div class="end">
@@ -46,6 +46,7 @@
     font-style: italic;
   }
 
+  /* The site icon, large enough to stay sharp when the UI scales up */
   .brand img {
     width: 1.75rem;
     height: 1.75rem;
