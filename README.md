@@ -70,7 +70,7 @@ src/
     ui/toasts.svelte.ts   Popup notifications
     ui/theme.svelte.ts    Light/dark theme (follows the system until the user picks one)
   data/picks.json         Jonathan's picks
-  assets/                 Images bundled by Vite (the background photo)
+  assets/                 Images and fonts bundled by Vite (background photo, fonts/)
 ```
 
 Pure logic lives in `src/lib` and has unit tests next to it (`*.test.ts`). Components only

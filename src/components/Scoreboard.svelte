@@ -40,6 +40,7 @@
   dt {
     font-size: 0.9rem;
     font-family: var(--font-serif);
+    font-style: italic;
     line-height: 1.2;
     color: var(--text-muted);
   }

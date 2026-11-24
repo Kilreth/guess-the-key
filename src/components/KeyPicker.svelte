@@ -81,6 +81,7 @@
     font-size: 1.05rem;
     color: var(--text-muted);
     font-family: var(--font-serif);
+    font-style: italic;
     line-height: 1.2;
   }
 
