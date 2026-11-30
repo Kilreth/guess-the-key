@@ -29,8 +29,9 @@
   --border: #2e3342;
   --text: #eef0f5;
   --text-muted: #9aa1b4;
-  --accent: #8b7cff;
-  --accent-strong: #a597ff;
+  /* #572000's hue, lightened and softened: #572000 itself is unreadable on a dark background */
+  --accent: #bf6f40;
+  --accent-strong: #c67d53;
   --accent-contrast: #0f1117;
   --success: #3ccf91;
   --danger: #ff6b6b;
@@ -53,8 +54,10 @@
   --text: #161923;
   /* Dark enough to stay readable over the background photo */
   --text-muted: #3f4554;
-  --accent: #6a5ae0;
-  --accent-strong: #5545cc;
+  /* #572000's hue, a little lighter so it reads as brown rather than near-black */
+  --accent: #8a3c0f;
+  /* Lighter, not darker, so hover states stand out from the dark brown */
+  --accent-strong: #9c4411;
   --accent-contrast: #ffffff;
   --success: #17895a;
   --danger: #d23f3f;
