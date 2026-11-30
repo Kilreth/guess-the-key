@@ -66,5 +66,6 @@ Notes from Claude:
 * The UI uses the system's own font (Segoe UI on Windows, San Francisco on Apple devices). The label font, Source Serif 4 Italic, is bundled in src/assets/fonts so every device shows it. Only its Latin characters are included; anything else falls back to a system font.
 * The site icons in public/ come from favicon.io and are round, except apple-touch-icon.png, which stays a full square: iOS rounds home-screen icons itself and fills see-through corners with black. The nav bar logo uses android-chrome-192x192.png.
 * A light/dark toggle in the nav bar defaults to the system setting. Picking a theme saves it in the browser; picking the system's own theme clears the saved choice.
+* The last item in the nav bar links to Jonathan's website, kilreth.com, in the same tab. Because it leaves the app, it's styled apart from the tabs: an accent-colored outlined pill with an external-link arrow, behind a thin divider. On screens 560px wide and under it shrinks to the arrow alone.
 
 See README.md for commands, project structure and how the app works.
