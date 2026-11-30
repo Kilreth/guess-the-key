@@ -8,9 +8,9 @@
 
 <header>
   <nav>
-    <a class="brand" href={pageHref('play')} onclick={onHome}>
+    <a class="brand" aria-label="Guess the Key" href={pageHref('play')} onclick={onHome}>
       <img src="./android-chrome-192x192.png" alt="" width="28" height="28" />
-      Guess the Key
+      <span class="brand-name">Guess the Key</span>
     </a>
     <div class="end">
       <ul>
@@ -163,26 +163,19 @@
       padding-inline: 1rem;
     }
 
-    .brand {
-      gap: 0.45rem;
-    }
-
     .end {
-      gap: 0.3rem;
+      gap: 0.4rem;
     }
 
     ul a {
-      padding: 0.4rem 0.5rem;
+      padding: 0.4rem 0.65rem;
     }
+  }
 
-    .exit {
-      margin-left: 0.3rem;
-      width: 2.125rem;
-      height: 2.125rem;
-    }
-
-    .exit::before {
-      left: -0.35rem;
+  /* Portrait phones: the logo alone, so the bar isn't crowded */
+  @media (max-width: 640px) and (orientation: portrait) {
+    .brand-name {
+      display: none;
     }
   }
 
