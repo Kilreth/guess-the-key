@@ -94,5 +94,6 @@ handle display and user input.
 
 ## Licensing note
 
-essentia.js is licensed under the AGPL-3.0. Publishing a site that includes it generally means
-the site's source code must be available under a compatible license.
+This app is licensed under the AGPL-3.0-or-later (see `LICENSE`), because it bundles essentia.js,
+which is licensed under the AGPL-3.0. When the site is published, its source code must be
+available to players, and the app should link to it.
