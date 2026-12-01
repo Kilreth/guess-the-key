@@ -22,7 +22,7 @@
       </ul>
       <ThemeToggle />
       <!-- Leaves the app for Jonathan's website, so it's styled apart from the tabs -->
-      <a class="exit" href="https://kilreth.com" aria-label="kilreth.com (leaves this app)" title="Go to kilreth.com">
+      <a class="exit" href="https://kilreth.com" target="_blank" aria-label="kilreth.com (opens in a new tab)" title="Go to kilreth.com">
         <span class="exit-label">kilreth.com</span>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
