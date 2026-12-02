@@ -12,7 +12,7 @@
     <a href="https://mtg.github.io/essentia.js/" target="_blank"><i>essentia.js</i></a> library, which analyses
     the song preview you hear from Deezer.<br />
     Accuracy isn't perfect, especially when a song has multiple keys or uses chords outside of key.<br />
-    The game runs entirely in your browser, with no other web API than Deezer.
+    The game runs entirely in your browser, with no other backend than Deezer.
   </p>
 
   <p>
@@ -37,8 +37,8 @@
       Deezer link.
     </li>
     <li>
-      I wrote a design document on all the functions and flow of the app in my mind, and had Claude review it.
-      Claude thought of more requirements such as relative keys or songs with no preview.
+      I wrote a design document defining all the functions I had in mind, and made Claude review it. Claude
+      thought of more requirements, such as relative keys, or songs with no preview.
     </li>
     <li>
       I asked Claude for proposed technologies. It suggested Vite and Svelte, which made sense after I compared
@@ -65,7 +65,7 @@
 
   <p>
     I was impressed by how smoothly this app came together. I felt more like a project lead than an engineer.<br />
-    This was also incredible given I'm not a web developer. I would like to study the final project.<br />
+    This was also incredible given I'm not a web developer. I'd like to study the final project.<br />
     Nonetheless, it took many iterations before I was ready to publish it.
   </p>
 
@@ -79,11 +79,6 @@
     max-width: 42.5rem;
     margin: 0 auto;
     padding: clamp(1.5rem, 4vw, 2.5rem);
-  }
-
-  h1 {
-    font-size: clamp(1.75rem, 4vw, 2.25rem);
-    margin-bottom: 1rem;
   }
 
   h2 {
