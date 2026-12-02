@@ -1,6 +1,7 @@
 <script lang="ts">
   import PicksRow from './PicksRow.svelte';
   import Toggle from './Toggle.svelte';
+  import ExternalLinkIcon from './icons/ExternalLinkIcon.svelte';
   import { fetchCollection } from '../lib/deezer/api';
   import { parseDeezerLink } from '../lib/deezer/links';
   import { createSession, type Session, type Settings } from '../lib/game/session';
@@ -47,11 +48,9 @@
   <div class="label-row">
     <label for="deezer-link" class="field-label">Deezer song, album or playlist link</label>
     <!-- Helps players find a song to paste in; leaves the app, so it opens in a new tab -->
-    <a class="browse" href="https://www.deezer.com/en/channels/explore/" target="_blank" title="Find music on Deezer, then copy its link here">
+    <a class="browse pill-link" href="https://www.deezer.com/en/channels/explore/" target="_blank" title="Find music on Deezer, then copy its link here">
       Browse Deezer
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
-      </svg>
+      <ExternalLinkIcon />
     </a>
   </div>
   <div class="link-row">
@@ -121,34 +120,11 @@
     font-weight: 600;
   }
 
-  /* Leaves the app, so it matches the nav bar's kilreth.com link: an accent-outlined pill */
+  /* Leaves the app, so it's a .pill-link like the nav bar's kilreth.com link */
   .browse {
-    display: inline-flex;
-    align-items: center;
     gap: 0.4rem;
     padding: 0.35rem 0.9rem;
-    border: 1px solid var(--accent);
-    border-radius: 999px;
-    color: var(--accent);
     font-size: 0.9rem;
-    font-weight: 600;
-    text-decoration: none;
-    white-space: nowrap;
-  }
-
-  .browse:hover {
-    background: var(--accent);
-    color: var(--accent-contrast);
-  }
-
-  .browse svg {
-    width: 0.95rem;
-    height: 0.95rem;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2.2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
   }
 
   input {

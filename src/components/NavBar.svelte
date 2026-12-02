@@ -1,5 +1,6 @@
 <script lang="ts">
   import ThemeToggle from './ThemeToggle.svelte';
+  import ExternalLinkIcon from './icons/ExternalLinkIcon.svelte';
   import { PAGES, pageHref, type Page } from '../lib/routing';
 
   /** onHome: the title was clicked; it also navigates to the Play page. */
@@ -22,11 +23,9 @@
       </ul>
       <ThemeToggle />
       <!-- Leaves the app for Jonathan's website, so it's styled apart from the tabs -->
-      <a class="exit" href="https://kilreth.com" target="_blank" aria-label="kilreth.com (opens in a new tab)" title="Go to kilreth.com">
+      <a class="exit pill-link" href="https://kilreth.com" target="_blank" aria-label="kilreth.com (opens in a new tab)" title="Go to kilreth.com">
         <span class="exit-label">kilreth.com</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
-        </svg>
+        <ExternalLinkIcon />
       </a>
     </div>
   </nav>
@@ -97,21 +96,11 @@
     color: var(--text);
   }
 
-  /* The exit link: an accent-outlined pill behind a divider, unlike the tabs */
+  /* The exit link: a .pill-link behind a divider, unlike the tabs */
   .exit {
-    display: flex;
-    align-items: center;
     gap: 0.35rem;
     margin-left: 1rem;
     padding: 0.35rem 0.8rem;
-    border: 1px solid var(--accent);
-    border-radius: 999px;
-    color: var(--accent);
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-weight: 600;
-    text-decoration: none;
-    white-space: nowrap;
     position: relative;
   }
 
@@ -124,21 +113,6 @@
     border-left: 1px solid var(--border);
   }
 
-  .exit:hover {
-    background: var(--accent);
-    color: var(--accent-contrast);
-  }
-
-  .exit svg {
-    width: 0.95rem;
-    height: 0.95rem;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2.2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
   /* Narrow screens: icon only, so the bar fits on one line */
   @media (max-width: 560px) {
     .exit {
@@ -146,15 +120,11 @@
       width: 2.375rem;
       height: 2.375rem;
       justify-content: center;
+      --icon-size: 1.1rem;
     }
 
     .exit-label {
       display: none;
-    }
-
-    .exit svg {
-      width: 1.1rem;
-      height: 1.1rem;
     }
   }
 
