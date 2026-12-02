@@ -10,19 +10,20 @@ type CallbackWindow = Window & Record<string, unknown>;
 
 export function jsonp<T>(url: string): Promise<T> {
   return new Promise((resolve, reject) => {
-    const callbackName = `__deezerJsonp${Date.now()}_${callbackCounter++}`;
+    const callbackName = `__deezerJsonp${callbackCounter++}`;
     const target = window as unknown as CallbackWindow;
     const script = document.createElement('script');
 
     const cleanup = () => {
       clearTimeout(timer);
-      // Leave a no-op behind in case a timed-out response arrives late.
-      target[callbackName] = () => {};
+      delete target[callbackName];
       script.remove();
     };
 
     const timer = setTimeout(() => {
       cleanup();
+      // Leave a no-op behind in case the response still arrives late.
+      target[callbackName] = () => {};
       reject(new Error('Deezer took too long to respond.'));
     }, TIMEOUT_MS);
 
