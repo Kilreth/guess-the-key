@@ -69,6 +69,7 @@ Notes from Claude:
 * A light/dark toggle in the nav bar defaults to the system setting. Picking a theme saves it in the browser; picking the system's own theme clears the saved choice.
 * The last item in the nav bar links to Jonathan's website, kilreth.com, in a new tab. Because it leaves the app, it's styled apart from the tabs: an accent-colored outlined pill with an external-link arrow, behind a thin divider. On screens 560px wide and under it shrinks to the arrow alone.
 * Beside the link box's label, a "Browse Deezer" link opens Deezer's explore page (deezer.com/en/channels/explore) in a new tab, so players can find music and copy its link back. Because it leaves the app, it's styled like the nav bar's kilreth.com link: an accent-colored outlined pill with an external-link arrow, filled in on hover.
+* A song's result is either skipped (no preview) or played; only played results carry a guess, the detected key and the kept preview.
 * All links that leave the app (the nav bar's, the setup screen's and the About page's) open in a new tab, with `target="_blank"` only: modern browsers add `noopener` themselves, and the referrer is kept on purpose.
 
 See README.md for commands, project structure and how the app works.

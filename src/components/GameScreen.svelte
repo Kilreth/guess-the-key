@@ -4,7 +4,7 @@
   import SongRound from './SongRound.svelte';
   import { releasePreviews } from '../lib/audio/preview';
   import type { Track } from '../lib/deezer/api';
-  import { getScore, recordResult, type Session, type SongResult } from '../lib/game/session';
+  import { getScore, recordResult, skippedResult, type Session, type SongResult } from '../lib/game/session';
   import { showToast } from '../lib/ui/toasts.svelte';
 
   let { session: initialSession, onFinish }: { session: Session; onFinish: (session: Session) => void } = $props();
@@ -34,7 +34,7 @@
 
   function skip(track: Track) {
     showToast(`Skipped "${track.title}" by ${track.artists.join(', ')}: Deezer has no preview for it.`);
-    record({ trackId: track.id, title: track.title, artists: track.artists, outcome: 'skipped', guess: null, answer: null });
+    record(skippedResult(track));
     next();
   }
 </script>

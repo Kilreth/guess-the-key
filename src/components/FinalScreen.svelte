@@ -78,7 +78,9 @@
     {#each session.results as result, index (index)}
       <li class={result.outcome}>
         <span class="mark" aria-label={result.outcome}>{OUTCOME_LABELS[result.outcome]}</span>
-        {#if result.audioUrl}
+        {#if result.outcome === 'skipped'}
+          <span class="replay-slot" aria-hidden="true"></span>
+        {:else}
           {@const playing = active === index && isPlaying}
           {@const audioUrl = result.audioUrl}
           <button
@@ -93,8 +95,6 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
             {/if}
           </button>
-        {:else}
-          <span class="replay-slot" aria-hidden="true"></span>
         {/if}
         <span class="song">
           <strong>{result.title}</strong>
@@ -103,7 +103,7 @@
         <span class="keys">
           {#if result.outcome === 'skipped'}
             <span class="muted">No preview</span>
-          {:else if result.answer}
+          {:else}
             <span>{keyName(result.answer.key)}</span>
             <span class="muted">
               {result.guess ? `You: ${guessName(result.guess, session.settings.allowRelativeKeys)}` : 'No guess'}

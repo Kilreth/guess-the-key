@@ -1,16 +1,14 @@
 <script lang="ts">
-  import { keyName, type KeyEstimate } from '../lib/music/keys';
-  import { guessName, type SongResult } from '../lib/game/session';
+  import { keyName } from '../lib/music/keys';
+  import { guessName, type PlayedResult } from '../lib/game/session';
 
   let {
     result,
-    answer,
     allowRelativeKeys,
     isLast,
     onNext,
   }: {
-    result: SongResult;
-    answer: KeyEstimate;
+    result: PlayedResult;
     allowRelativeKeys: boolean;
     isLast: boolean;
     onNext: () => void;
@@ -25,11 +23,11 @@
   <dl>
     <div>
       <dt>Detected key</dt>
-      <dd class="answer">{keyName(answer.key)}</dd>
+      <dd class="answer">{keyName(result.answer.key)}</dd>
     </div>
     <div>
       <dt>Confidence</dt>
-      <dd>{Math.round(answer.confidence * 100)}%</dd>
+      <dd>{Math.round(result.answer.confidence * 100)}%</dd>
     </div>
     <div>
       <dt>Your guess</dt>
@@ -95,5 +93,4 @@
   .answer {
     font-size: 1.5rem;
   }
-
 </style>

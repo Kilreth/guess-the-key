@@ -3,6 +3,7 @@
  * and for key analysis.
  */
 
+import type { SongResult } from '../game/session';
 import type { KeyEstimate } from '../music/keys';
 import { estimateKey } from './keyAnalysis';
 
@@ -33,9 +34,9 @@ export async function loadPreview(previewUrl: string): Promise<LoadedPreview> {
   return { audioUrl, analysis, release: () => URL.revokeObjectURL(audioUrl) };
 }
 
-/** Frees the previews kept on a game's results (see SongResult.audioUrl). */
-export function releasePreviews(results: readonly { audioUrl?: string }[]): void {
-  for (const { audioUrl } of results) if (audioUrl) URL.revokeObjectURL(audioUrl);
+/** Frees the previews kept on a game's results (see PlayedResult.audioUrl). */
+export function releasePreviews(results: readonly SongResult[]): void {
+  for (const result of results) if (result.outcome !== 'skipped') URL.revokeObjectURL(result.audioUrl);
 }
 
 async function decodeToMono(bytes: ArrayBuffer): Promise<Float32Array> {

@@ -3,7 +3,7 @@
  * session, so the UI can treat sessions as immutable values.
  */
 
-import type { Collection } from '../deezer/api';
+import type { Collection, Track } from '../deezer/api';
 import { keyName, keysMatch, relativePairName, type Key, type KeyEstimate } from '../music/keys';
 import { shuffle } from '../shuffle';
 
@@ -21,21 +21,31 @@ export const DEFAULT_SETTINGS: Settings = {
 
 export type Outcome = 'correct' | 'wrong' | 'skipped';
 
-export interface SongResult {
+interface ResultBase {
   trackId: number;
   title: string;
   artists: string[];
-  outcome: Outcome;
-  /** Null when skipped, or when hard mode ran out of time. */
+}
+
+/** A song Deezer had no preview for. */
+export interface SkippedResult extends ResultBase {
+  outcome: 'skipped';
+}
+
+/** A song that was played and guessed. */
+export interface PlayedResult extends ResultBase {
+  outcome: 'correct' | 'wrong';
+  /** Null when hard mode ran out of time. */
   guess: Key | null;
-  /** Null when skipped. */
-  answer: KeyEstimate | null;
+  answer: KeyEstimate;
   /**
    * Object URL of the downloaded preview, kept so the final screen can replay
-   * it. Absent when skipped. Free with releasePreviews() when done.
+   * it. Free with releasePreviews() when done.
    */
-  audioUrl?: string;
+  audioUrl: string;
 }
+
+export type SongResult = SkippedResult | PlayedResult;
 
 export interface Session {
   link: string;
@@ -76,8 +86,28 @@ export function recordResult(session: Session, result: SongResult): Session {
   return { ...session, results: [...session.results, result] };
 }
 
-export function guessOutcome(guess: Key | null, answer: Key, allowRelativeKeys: boolean): Outcome {
-  return guess && keysMatch(guess, answer, allowRelativeKeys) ? 'correct' : 'wrong';
+export function skippedResult(track: Track): SkippedResult {
+  return { trackId: track.id, title: track.title, artists: track.artists, outcome: 'skipped' };
+}
+
+/** Scores a guess against the detected key. A missing guess (hard mode timeout) is wrong. */
+export function playedResult(
+  track: Track,
+  guess: Key | null,
+  answer: KeyEstimate,
+  audioUrl: string,
+  allowRelativeKeys: boolean,
+): PlayedResult {
+  const correct = guess !== null && keysMatch(guess, answer.key, allowRelativeKeys);
+  return {
+    trackId: track.id,
+    title: track.title,
+    artists: track.artists,
+    outcome: correct ? 'correct' : 'wrong',
+    guess,
+    answer,
+    audioUrl,
+  };
 }
 
 /**

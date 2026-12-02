@@ -7,7 +7,7 @@
   import TrackCard from './TrackCard.svelte';
   import { loadPreview, type LoadedPreview } from '../lib/audio/preview';
   import { fetchTrack, type Track } from '../lib/deezer/api';
-  import { guessOutcome, type Settings, type SongResult } from '../lib/game/session';
+  import { playedResult, type PlayedResult, type Settings } from '../lib/game/session';
   import type { Key, KeyEstimate } from '../lib/music/keys';
 
   let {
@@ -21,7 +21,7 @@
     trackId: number;
     settings: Settings;
     isLast: boolean;
-    onResult: (result: SongResult) => void;
+    onResult: (result: PlayedResult) => void;
     onNext: () => void;
     onSkip: (track: Track) => void;
   } = $props();
@@ -36,7 +36,7 @@
   let selected: Key | null = $state(null);
   /** undefined = not yet submitted; null = submitted without a guess (hard mode timeout). */
   let submitted: Key | null | undefined = $state(undefined);
-  let result: SongResult | null = $state(null);
+  let result: PlayedResult | null = $state(null);
   /** Incremented on every load and on destroy, so stale async results can be ignored. */
   let loadCount = 0;
 
@@ -88,17 +88,9 @@
 
   /** Reveals once there's both a submitted guess and a detected key. */
   function revealIfReady() {
-    if (phase !== 'guessing' || submitted === undefined || !estimate || !track) return;
-    result = {
-      trackId: track.id,
-      title: track.title,
-      artists: track.artists,
-      outcome: guessOutcome(submitted, estimate.key, settings.allowRelativeKeys),
-      guess: submitted,
-      answer: estimate,
-      // From here on the result owns the preview, so the final screen can replay it.
-      audioUrl: preview?.audioUrl,
-    };
+    if (phase !== 'guessing' || submitted === undefined || !estimate || !track || !preview) return;
+    // From here on the result owns the preview, so the final screen can replay it.
+    result = playedResult(track, submitted, estimate, preview.audioUrl, settings.allowRelativeKeys);
     phase = 'revealed';
     onResult(result);
   }
@@ -136,8 +128,8 @@
       <button class="btn btn-primary" onclick={load}>Try again</button>
     </div>
   {:else if preview && (phase === 'guessing' || phase === 'revealed')}
-    {#if phase === 'revealed' && result?.answer}
-      <RevealPanel {result} answer={result.answer} allowRelativeKeys={settings.allowRelativeKeys} {isLast} {onNext} />
+    {#if phase === 'revealed' && result}
+      <RevealPanel {result} allowRelativeKeys={settings.allowRelativeKeys} {isLast} {onNext} />
     {:else}
       <div class="card guess">
         <KeyPicker bind:selected highlightRelative={settings.allowRelativeKeys} disabled={submitted !== undefined} />
