@@ -68,6 +68,7 @@ Notes from Claude:
 * The site icons in public/ come from favicon.io and are round, except apple-touch-icon.png, which stays a full square: iOS rounds home-screen icons itself and fills see-through corners with black. The nav bar logo uses android-chrome-192x192.png.
 * A light/dark toggle in the nav bar defaults to the system setting. Picking a theme saves it in the browser; picking the system's own theme clears the saved choice.
 * The last item in the nav bar links to Jonathan's website, kilreth.com, in a new tab. Because it leaves the app, it's styled apart from the tabs: an accent-colored outlined pill with an external-link arrow, behind a thin divider. On screens 560px wide and under it shrinks to the arrow alone.
-* All links that leave the app (the nav bar's and the About page's) open in a new tab, with `target="_blank"` only: modern browsers add `noopener` themselves, and the referrer is kept on purpose.
+* Beside the link box's label, a "Browse Deezer" link opens Deezer's explore page (deezer.com/en/channels/explore) in a new tab, so players can find music and copy its link back. Because it leaves the app, it's styled like the nav bar's kilreth.com link: an accent-colored outlined pill with an external-link arrow, filled in on hover.
+* All links that leave the app (the nav bar's, the setup screen's and the About page's) open in a new tab, with `target="_blank"` only: modern browsers add `noopener` themselves, and the referrer is kept on purpose.
 
 See README.md for commands, project structure and how the app works.
