@@ -62,6 +62,7 @@ src/
     RevealPanel           Step 3: answer, confidence, Next
     FinalScreen           Step 6: score, link, toggles, copy link, new game
     ResultsList           Step 6: each song's result, with a button to replay its preview
+    icons/                Shared SVG icons (play/pause), sized with --icon-size
   lib/
     deezer/               Link parsing, JSONP client, Deezer API
     audio/                Preview download, decoding, key analysis worker

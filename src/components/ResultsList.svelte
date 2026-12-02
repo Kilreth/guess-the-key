@@ -1,6 +1,7 @@
 <script lang="ts">
   /** The final screen's record of each song: outcome, keys, and a button to replay its preview. */
   import { onDestroy } from 'svelte';
+  import PlayPauseIcon from './icons/PlayPauseIcon.svelte';
   import { guessName, type Outcome, type SongResult } from '../lib/game/session';
   import { keyName } from '../lib/music/keys';
 
@@ -53,11 +54,7 @@
             onclick={() => togglePreview(index, audioUrl)}
             aria-label="{playing ? 'Pause' : 'Play'} preview of {result.title}"
           >
-            {#if playing}
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z" /></svg>
-            {:else}
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
-            {/if}
+            <PlayPauseIcon {playing} />
           </button>
         {/if}
         <span class="song">
@@ -117,12 +114,6 @@
     background: transparent;
     display: grid;
     place-items: center;
-  }
-
-  .replay svg {
-    width: 1rem;
-    height: 1rem;
-    fill: currentColor;
   }
 
   .replay:hover,

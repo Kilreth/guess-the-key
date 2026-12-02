@@ -4,6 +4,7 @@
    * or replaying: the preview plays once from start to finish.
    */
   import { onMount } from 'svelte';
+  import PlayPauseIcon from './icons/PlayPauseIcon.svelte';
 
   let { src, locked, onEnded }: { src: string; locked: boolean; onEnded: () => void } = $props();
 
@@ -72,11 +73,7 @@
     disabled={paused ? !canPlay : !canPause}
     aria-label={paused ? 'Play' : 'Pause'}
   >
-    {#if paused}
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
-    {:else}
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z" /></svg>
-    {/if}
+    <PlayPauseIcon playing={!paused} />
   </button>
 
   <div class="timeline">
@@ -116,14 +113,10 @@
     border-radius: 50%;
     border: none;
     background: var(--accent);
+    color: var(--accent-contrast);
     display: grid;
     place-items: center;
-  }
-
-  .play svg {
-    width: 1.625rem;
-    height: 1.625rem;
-    fill: var(--accent-contrast);
+    --icon-size: 1.625rem;
   }
 
   .timeline {
