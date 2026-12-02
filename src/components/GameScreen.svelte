@@ -13,6 +13,8 @@
   let session = $state(initialSession);
   /** Index of the song on screen. Can lag results by one while a result is shown. */
   let position = $state(0);
+  const score = $derived(getScore(session));
+  const isLast = $derived(position + 1 >= session.trackIds.length);
   /** Once finished, the final screen takes over the kept previews. */
   let finished = false;
 
@@ -21,7 +23,7 @@
   }
 
   function next() {
-    if (position + 1 >= session.trackIds.length) {
+    if (isLast) {
       finished = true;
       onFinish(session);
     } else position += 1;
@@ -45,14 +47,14 @@
       <p class="eyebrow muted">Now playing from</p>
       <h1>{session.collectionTitle}</h1>
     </div>
-    <Scoreboard score={getScore(session)} songNumber={position + 1} />
+    <Scoreboard {score} songNumber={position + 1} />
   </div>
 
   {#key position}
     <SongRound
       trackId={session.trackIds[position]}
       settings={session.settings}
-      isLast={position + 1 >= session.trackIds.length}
+      {isLast}
       onResult={record}
       onNext={next}
       onSkip={skip}
