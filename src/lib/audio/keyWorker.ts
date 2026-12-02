@@ -15,15 +15,17 @@ const essentia = new Essentia(EssentiaWASM);
 
 self.onmessage = ({ data }: MessageEvent<KeyWorkerRequest>) => {
   let response: KeyWorkerResponse;
+  let signal: ReturnType<typeof essentia.arrayToVector> | undefined;
   try {
-    const signal = essentia.arrayToVector(data.samples);
+    signal = essentia.arrayToVector(data.samples);
     const { key, scale, strength } = essentia.KeyExtractor(
       signal, true, 4096, 4096, 12, 3500, 60, 25, 0.2, KEY_PROFILE,
     );
-    signal.delete?.();
     response = { id: data.id, key, scale, strength };
   } catch (error) {
     response = { id: data.id, error: error instanceof Error ? error.message : String(error) };
+  } finally {
+    signal?.delete?.(); // Frees the WASM memory, even if analysis failed.
   }
   self.postMessage(response);
 };
