@@ -1,6 +1,4 @@
 <article class="card about">
-  <h1>About me</h1>
-
   <p>
     Hello, I'm Jonathan. I'm an engineer in my professional time and a music producer in my free time.<br />
     This was an exercise in developing an app using an AI coding agent.<br />
