@@ -53,6 +53,8 @@ export interface Score {
   guessed: number;
   correct: number;
   skipped: number;
+  /** Correct as a whole-number percentage of guessed (0 when nothing was guessed). */
+  percent: number;
 }
 
 export function createSession(
@@ -91,11 +93,14 @@ export function getScore(session: Session): Score {
   const count = (outcome: Outcome) => session.results.filter((r) => r.outcome === outcome).length;
   const complete = session.results.length;
   const skipped = count('skipped');
+  const guessed = complete - skipped;
+  const correct = count('correct');
   return {
     total: session.trackIds.length,
     complete,
-    guessed: complete - skipped,
-    correct: count('correct'),
+    guessed,
+    correct,
     skipped,
+    percent: guessed ? Math.round((correct / guessed) * 100) : 0,
   };
 }

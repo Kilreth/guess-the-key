@@ -9,7 +9,6 @@
   let { session, onNewGame }: { session: Session; onNewGame: () => void } = $props();
 
   const score = $derived(getScore(session));
-  const percent = $derived(score.guessed ? Math.round((score.correct / score.guessed) * 100) : 0);
   const OUTCOME_LABELS: Record<Outcome, string> = { correct: '✓', wrong: '✗', skipped: '–' };
 
   let copyStatus = $state('');
@@ -56,7 +55,7 @@
 <section class="card final">
   <p class="eyebrow muted">You guessed</p>
   <h1 class="score">{score.correct}<span class="muted">/{score.guessed}</span></h1>
-  <p class="percent">{percent}% correct</p>
+  <p class="percent">{score.percent}% correct</p>
   {#if score.skipped > 0}
     <p class="skip-count muted">{score.skipped} skipped</p>
   {/if}

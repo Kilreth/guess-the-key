@@ -24,7 +24,12 @@ describe('session', () => {
     session = recordResult(session, result('correct'));
     session = recordResult(session, result('skipped'));
     session = recordResult(session, result('wrong'));
-    expect(getScore(session)).toEqual({ total: 4, complete: 3, guessed: 2, correct: 1, skipped: 1 });
+    expect(getScore(session)).toEqual({ total: 4, complete: 3, guessed: 2, correct: 1, skipped: 1, percent: 50 });
+  });
+
+  it('scores 0% when nothing was guessed', () => {
+    const session = recordResult(createSession('link', collection, DEFAULT_SETTINGS), result('skipped'));
+    expect(getScore(session).percent).toBe(0);
   });
 
   it('names a guess as a relative pair only when relative keys are allowed', () => {
