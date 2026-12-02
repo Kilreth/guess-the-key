@@ -35,7 +35,7 @@
   {/if}
 
   <h2 class="collection">{session.collectionTitle}</h2>
-  <p class="link"><a href={session.link} target="_blank" rel="noopener noreferrer">{session.link}</a></p>
+  <p class="link"><a href={session.link} target="_blank">{session.link}</a></p>
 
   <SettingsSummary settings={session.settings} />
 

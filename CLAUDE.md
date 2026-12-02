@@ -71,6 +71,6 @@ Notes from Claude:
 * Beside the link box's label, a "Browse Deezer" link opens Deezer's explore page (deezer.com/en/channels/explore) in a new tab, so players can find music and copy its link back. Because it leaves the app, it's styled like the nav bar's kilreth.com link: an accent-colored outlined pill with an external-link arrow, filled in on hover.
 * Styles used in more than one component are shared classes in app.css (`.serif-label`, `.eyebrow`, `.field-label`, `.pill-link`, `.btn`, `.card`), and repeated icons are components in src/components/icons, so each look is defined once.
 * A song's result is either skipped (no preview) or played; only played results carry a guess, the detected key and the kept preview.
-* All links that leave the app (the nav bar's, the setup screen's and the About page's) open in a new tab, with `target="_blank"` only: modern browsers add `noopener` themselves, and the referrer is kept on purpose.
+* All links that leave the app (the nav bar's, the setup screen's, the About page's, and the links to Deezer on the song card and final screen) open in a new tab, with `target="_blank"` only: modern browsers add `noopener` themselves, and the referrer is kept on purpose.
 
 See README.md for commands, project structure and how the app works.

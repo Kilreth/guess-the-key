@@ -15,7 +15,7 @@
       <h2 class="title">{track.title}</h2>
       <p class="artists">{track.artists.join(', ')}</p>
       <p class="album muted">{track.albumTitle}</p>
-      <a class="deezer" href={track.link} target="_blank" rel="noopener noreferrer">Open in Deezer ↗</a>
+      <a class="deezer" href={track.link} target="_blank">Open in Deezer ↗</a>
     </div>
   </div>
   {#if children}
