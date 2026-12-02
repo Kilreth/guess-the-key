@@ -60,7 +60,8 @@ src/
     AudioPlayer           Preview playback, shown along the bottom of the song card (locked in hard mode)
     KeyPicker             The 24-key guess grid (highlights relative pairs)
     RevealPanel           Step 3: answer, confidence, Next
-    FinalScreen           Step 6: score, link, toggles, copy link, new game, song replays
+    FinalScreen           Step 6: score, link, toggles, copy link, new game
+    ResultsList           Step 6: each song's result, with a button to replay its preview
   lib/
     deezer/               Link parsing, JSONP client, Deezer API
     audio/                Preview download, decoding, key analysis worker
