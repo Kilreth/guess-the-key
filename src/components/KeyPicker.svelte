@@ -9,8 +9,7 @@
     PITCH_CLASSES,
     isBlackKey,
     keyName,
-    relativeKey,
-    sameKey,
+    keysMatch,
     shortKeyName,
     type Key,
     type Mode,
@@ -25,8 +24,7 @@
   const MODE_LABELS: Record<Mode, string> = { major: 'Major', minor: 'Minor' };
 
   function isHighlighted(key: Key): boolean {
-    if (!selected) return false;
-    return sameKey(selected, key) || (highlightRelative && sameKey(relativeKey(selected), key));
+    return selected !== null && keysMatch(key, selected, highlightRelative);
   }
 </script>
 

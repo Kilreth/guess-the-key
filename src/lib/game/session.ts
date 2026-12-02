@@ -4,7 +4,7 @@
  */
 
 import type { Collection } from '../deezer/api';
-import { isCorrectGuess, keyName, relativePairName, type Key } from '../music/keys';
+import { keyName, keysMatch, relativePairName, type Key } from '../music/keys';
 import { shuffle } from '../shuffle';
 
 export interface Settings {
@@ -81,7 +81,7 @@ export function recordResult(session: Session, result: SongResult): Session {
 }
 
 export function guessOutcome(guess: Key | null, answer: Key, allowRelativeKeys: boolean): Outcome {
-  return guess && isCorrectGuess(guess, answer, allowRelativeKeys) ? 'correct' : 'wrong';
+  return guess && keysMatch(guess, answer, allowRelativeKeys) ? 'correct' : 'wrong';
 }
 
 /**

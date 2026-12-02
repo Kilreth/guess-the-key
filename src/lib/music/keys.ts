@@ -75,6 +75,7 @@ export function relativePairName(key: Key): string {
   return `${keyName(key)} or ${keyName(relativeKey(key))}`;
 }
 
-export function isCorrectGuess(guess: Key, answer: Key, allowRelativeKeys: boolean): boolean {
-  return sameKey(guess, answer) || (allowRelativeKeys && sameKey(guess, relativeKey(answer)));
+/** True if the keys are the same, or (with `includeRelative`) relative to each other. */
+export function keysMatch(a: Key, b: Key, includeRelative: boolean): boolean {
+  return sameKey(a, b) || (includeRelative && sameKey(a, relativeKey(b)));
 }

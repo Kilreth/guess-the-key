@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   ALL_KEYS,
-  isCorrectGuess,
   keyName,
+  keysMatch,
   parseKey,
   relativeKey,
   relativePairName,
@@ -51,12 +51,12 @@ describe('keys', () => {
     expect(relativePairName({ tonic: 2, mode: 'minor' })).toBe('D minor or F major');
   });
 
-  it('only accepts relative keys when allowed', () => {
+  it('matches relative keys only when asked', () => {
     const cMajor = { tonic: 0, mode: 'major' } as const;
     const aMinor = { tonic: 9, mode: 'minor' } as const;
-    expect(isCorrectGuess(cMajor, cMajor, false)).toBe(true);
-    expect(isCorrectGuess(aMinor, cMajor, false)).toBe(false);
-    expect(isCorrectGuess(aMinor, cMajor, true)).toBe(true);
-    expect(isCorrectGuess({ tonic: 0, mode: 'minor' }, cMajor, true)).toBe(false);
+    expect(keysMatch(cMajor, cMajor, false)).toBe(true);
+    expect(keysMatch(aMinor, cMajor, false)).toBe(false);
+    expect(keysMatch(aMinor, cMajor, true)).toBe(true);
+    expect(keysMatch({ tonic: 0, mode: 'minor' }, cMajor, true)).toBe(false);
   });
 });
