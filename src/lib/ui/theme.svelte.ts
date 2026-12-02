@@ -9,7 +9,7 @@
 
 export type Theme = 'light' | 'dark';
 
-export const THEME_STORAGE_KEY = 'key-guesser-theme';
+export const THEME_STORAGE_KEY = 'guess-the-key-theme';
 
 const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
 

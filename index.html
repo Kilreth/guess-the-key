@@ -14,7 +14,7 @@
       // Apply the saved or system theme before first paint, to avoid a flash of the
       // wrong theme. The key must match THEME_STORAGE_KEY in src/lib/ui/theme.svelte.ts.
       try {
-        var saved = localStorage.getItem('key-guesser-theme');
+        var saved = localStorage.getItem('guess-the-key-theme');
         document.documentElement.dataset.theme =
           saved === 'light' || saved === 'dark' ? saved
           : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';

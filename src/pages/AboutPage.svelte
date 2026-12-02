@@ -19,7 +19,7 @@
     In accordance with <i>essentia.js</i>'s
     <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank">AGPL-3.0 license</a>, this game
     falls under the same license, and its source code is available
-    <a href="https://github.com/Kilreth/key-guesser-game" target="_blank">here</a>.
+    <a href="https://github.com/Kilreth/guess-the-key" target="_blank">here</a>.
   </p>
 
   <h2>What about Spotify?</h2>
