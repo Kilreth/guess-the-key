@@ -7,16 +7,16 @@
 
 <dl>
   <div class="panel">
-    <dt>Song</dt>
+    <dt class="serif-label">Song</dt>
     <dd>{songNumber}/{score.total}</dd>
   </div>
   <div class="panel">
-    <dt>Correct</dt>
+    <dt class="serif-label">Correct</dt>
     <dd>{score.correct}/{score.guessed}</dd>
   </div>
   {#if score.skipped > 0}
     <div class="panel">
-      <dt>Skipped</dt>
+      <dt class="serif-label">Skipped</dt>
       <dd>{score.skipped}</dd>
     </div>
   {/if}
@@ -39,9 +39,6 @@
 
   dt {
     font-size: 0.9rem;
-    font-family: var(--font-serif);
-    font-style: italic;
-    line-height: 1.2;
     color: var(--text-muted);
   }
 

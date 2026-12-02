@@ -32,7 +32,7 @@
   <legend>Your guess</legend>
   {#each MODES as mode (mode)}
     <div class="row">
-      <span class="mode">{MODE_LABELS[mode]}</span>
+      <span class="mode serif-label">{MODE_LABELS[mode]}</span>
       <div class="keys">
         {#each PITCH_CLASSES as tonic (tonic)}
           {@const key = { tonic, mode }}
@@ -78,9 +78,6 @@
   .mode {
     font-size: 1.05rem;
     color: var(--text-muted);
-    font-family: var(--font-serif);
-    font-style: italic;
-    line-height: 1.2;
   }
 
   .keys {

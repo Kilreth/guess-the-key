@@ -115,11 +115,6 @@
     margin: 0 0 0.6rem;
   }
 
-  .field-label {
-    font-size: 0.95rem;
-    font-weight: 600;
-  }
-
   /* Leaves the app, so it's a .pill-link like the nav bar's kilreth.com link */
   .browse {
     gap: 0.4rem;

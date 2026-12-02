@@ -76,7 +76,7 @@
   --image-scrim: linear-gradient(180deg, transparent 20%, rgb(0 0 0 / 0.55) 55%, rgb(0 0 0 / 0.88) 100%);
 
   /* Small labels (e.g. "Now playing from", "Detected key"), set in italic like the
-   * directions on sheet music */
+   * directions on sheet music; see .serif-label */
   --font-serif: 'Source Serif 4', Georgia, serif;
 
   --radius: 0.75rem;
@@ -238,6 +238,26 @@ button:disabled {
 
 .muted {
   color: var(--text-muted);
+}
+
+/* Small labels in serif italic, e.g. "Detected key". Size and color are set where used. */
+.serif-label,
+.eyebrow {
+  font-family: var(--font-serif);
+  font-style: italic;
+  line-height: 1.2;
+}
+
+/* A serif label above a heading, e.g. "Now playing from" */
+.eyebrow {
+  margin: 0;
+  font-size: 1rem;
+}
+
+/* Labels for setup fields, e.g. the link box and "Jonathan's picks" */
+.field-label {
+  font-size: 0.95rem;
+  font-weight: 600;
 }
 
 /*

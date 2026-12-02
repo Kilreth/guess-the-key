@@ -85,14 +85,6 @@
     margin-bottom: var(--space-y-l);
   }
 
-  .eyebrow {
-    margin: 0;
-    font-size: 1rem;
-    font-family: var(--font-serif);
-    font-style: italic;
-    line-height: 1.2;
-  }
-
   h1 {
     margin: 0;
     font-size: 1.5rem;

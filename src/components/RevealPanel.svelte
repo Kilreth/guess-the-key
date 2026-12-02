@@ -22,15 +22,15 @@
 
   <dl>
     <div>
-      <dt>Detected key</dt>
+      <dt class="serif-label">Detected key</dt>
       <dd class="answer">{keyName(result.answer.key)}</dd>
     </div>
     <div>
-      <dt>Confidence</dt>
+      <dt class="serif-label">Confidence</dt>
       <dd>{Math.round(result.answer.confidence * 100)}%</dd>
     </div>
     <div>
-      <dt>Your guess</dt>
+      <dt class="serif-label">Your guess</dt>
       <dd>{result.guess ? guessName(result.guess, allowRelativeKeys) : 'No guess in time'}</dd>
     </div>
   </dl>
@@ -78,9 +78,6 @@
 
   dt {
     font-size: 0.95rem;
-    font-family: var(--font-serif);
-    font-style: italic;
-    line-height: 1.2;
     color: var(--text-muted);
   }
 

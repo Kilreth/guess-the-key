@@ -72,8 +72,6 @@
   }
 
   .field-label {
-    font-size: 0.95rem;
-    font-weight: 600;
     margin: 0;
   }
 

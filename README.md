@@ -31,7 +31,8 @@ Asset paths are relative and routing uses the URL hash, so no server configurati
 - **Colors and fonts:** the design tokens are at the top of `src/app.css`, with one set of
   colors for dark mode and one for light mode. Components use only these variables, so a
   new color needs adding to both sets. The `--space-y-*` variables set vertical spacing that
-  shrinks on shorter screens.
+  shrinks on shorter screens. Shared classes there cover repeated styles: `.serif-label` and
+  `.eyebrow` (serif italic labels), `.field-label`, and `.pill-link` (links that leave the app).
 - **Scaling on large screens:** the root `font-size` in `src/app.css` grows with the screen
   (up to 200%), and everything sized in rem grows with it, so size new components in rem.
   `--game-fit-height` is the screen height the game screen fills (update it if the game

@@ -54,14 +54,6 @@
     margin-bottom: 1rem;
   }
 
-  .eyebrow {
-    margin: 0;
-    font-size: 1rem;
-    font-family: var(--font-serif);
-    font-style: italic;
-    line-height: 1.2;
-  }
-
   .score {
     font-size: clamp(3.5rem, 12vw, 5.5rem);
     margin: 0.25rem 0 0;
