@@ -4,7 +4,7 @@
  */
 
 import type { Collection } from '../deezer/api';
-import { keyName, keysMatch, relativePairName, type Key } from '../music/keys';
+import { keyName, keysMatch, relativePairName, type Key, type KeyEstimate } from '../music/keys';
 import { shuffle } from '../shuffle';
 
 export interface Settings {
@@ -18,12 +18,6 @@ export const DEFAULT_SETTINGS: Settings = {
   allowRelativeKeys: true,
   hardMode: false,
 };
-
-export interface KeyEstimate {
-  key: Key;
-  /** Essentia's key strength, from 0 to 1. */
-  confidence: number;
-}
 
 export type Outcome = 'correct' | 'wrong' | 'skipped';
 

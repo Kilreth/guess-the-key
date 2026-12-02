@@ -64,7 +64,7 @@ src/
   lib/
     deezer/               Link parsing, JSONP client, Deezer API
     audio/                Preview download, decoding, key analysis worker
-    music/keys.ts         Key model: names, parsing, relative keys
+    music/keys.ts         Key model: names, parsing, relative keys, key estimates
     game/                 Session state, scoring, setting labels (no UI code)
     routing.ts            Hash routes and shareable game links
     ui/toasts.svelte.ts   Popup notifications

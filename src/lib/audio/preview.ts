@@ -3,7 +3,7 @@
  * and for key analysis.
  */
 
-import type { KeyEstimate } from '../game/session';
+import type { KeyEstimate } from '../music/keys';
 import { estimateKey } from './keyAnalysis';
 
 /** Essentia's KeyExtractor defaults to 44.1 kHz. */

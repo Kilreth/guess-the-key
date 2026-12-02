@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { keyName } from '../lib/music/keys';
-  import { guessName, type KeyEstimate, type SongResult } from '../lib/game/session';
+  import { keyName, type KeyEstimate } from '../lib/music/keys';
+  import { guessName, type SongResult } from '../lib/game/session';
 
   let {
     result,

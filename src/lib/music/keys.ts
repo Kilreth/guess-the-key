@@ -8,6 +8,13 @@ export interface Key {
   mode: Mode;
 }
 
+/** A detected key, as estimated from audio. */
+export interface KeyEstimate {
+  key: Key;
+  /** Essentia's key strength, from 0 to 1. */
+  confidence: number;
+}
+
 /**
  * Each key's conventional spelling: the one whose key signature has fewer
  * sharps or flats (e.g. B♭ major, not A♯ major; C♯ minor, not D♭ minor).

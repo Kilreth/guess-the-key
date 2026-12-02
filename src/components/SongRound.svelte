@@ -7,8 +7,8 @@
   import TrackCard from './TrackCard.svelte';
   import { loadPreview, type LoadedPreview } from '../lib/audio/preview';
   import { fetchTrack, type Track } from '../lib/deezer/api';
-  import { guessOutcome, type KeyEstimate, type Settings, type SongResult } from '../lib/game/session';
-  import type { Key } from '../lib/music/keys';
+  import { guessOutcome, type Settings, type SongResult } from '../lib/game/session';
+  import type { Key, KeyEstimate } from '../lib/music/keys';
 
   let {
     trackId,

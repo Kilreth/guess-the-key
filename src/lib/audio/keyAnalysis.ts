@@ -3,8 +3,7 @@
  * so the analysis doesn't stutter playback or the UI.
  */
 
-import type { KeyEstimate } from '../game/session';
-import { parseKey } from '../music/keys';
+import { parseKey, type KeyEstimate } from '../music/keys';
 import type { KeyWorkerRequest, KeyWorkerResponse } from './keyWorkerProtocol';
 
 let worker: Worker | null = null;
