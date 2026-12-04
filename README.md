@@ -19,8 +19,24 @@ npm run build     # build the static site into dist/
 npm run preview   # serve the built site locally
 ```
 
-To deploy, upload the contents of `dist/` to any static host (e.g. GitHub Pages or Netlify).
-Asset paths are relative and routing uses the URL hash, so no server configuration is needed.
+## Deploying
+
+The site is hosted on Cloudflare Workers as static assets, built from GitHub by Workers Builds.
+`wrangler.jsonc` names the Worker and points it at `dist/`; there is no Worker script.
+The Worker name in the Cloudflare dashboard must match `name` in that file.
+
+| Workers Builds setting | Command |
+|---|---|
+| Build command | `npm run build` |
+| Deploy command (production branch) | `npx wrangler deploy` |
+| Preview command (other branches) | `npx wrangler preview` |
+
+Pushes to the production branch update the live site. Pushes to other branches create a
+Preview with its own URL, and the URL is posted on the branch's pull request.
+
+The build also works on any other static host (e.g. GitHub Pages or Netlify): upload the
+contents of `dist/`. Asset paths are relative and routing uses the URL hash, so no server
+configuration is needed.
 
 ## Editing content
 
@@ -74,6 +90,7 @@ src/
     ui/theme.svelte.ts    Light/dark theme (follows the system until the user picks one)
   data/picks.json         Jonathan's picks
   assets/                 Images and fonts bundled by Vite (background photo, fonts/)
+wrangler.jsonc            Cloudflare Workers config (see Deploying)
 public/                   Copied as-is into the site: site icons (favicon.ico, PNGs,
                           site.webmanifest); the nav bar logo uses android-chrome-192x192.png
 ```

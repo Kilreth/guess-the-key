@@ -1,0 +1,9 @@
+// Cloudflare Workers config: serves the built static site from dist/.
+// There's no Worker script, only static assets. See README.md, "Deploying".
+{
+  "name": "guess-the-key",
+  "compatibility_date": "2026-12-04",
+  "assets": {
+    "directory": "./dist"
+  }
+}
