@@ -21,9 +21,15 @@ npm run preview   # serve the built site locally
 
 ## Deploying
 
-The site is hosted on Cloudflare Workers as static assets, built from GitHub by Workers Builds.
-`wrangler.jsonc` names the Worker and points it at `dist/`; there is no Worker script.
-The Worker name in the Cloudflare dashboard must match `name` in that file.
+The site is hosted at kilreth.com/guess-the-key on Cloudflare Workers as static assets,
+built from GitHub by Workers Builds. There is no Worker script. `wrangler.jsonc` sets:
+
+- `name`: must match the Worker name in the Cloudflare dashboard.
+- `routes`: takes `/guess-the-key` and everything under it over from the kilreth.com
+  Pages site, which keeps the rest of the domain. Routes are managed only in this file,
+  not in the dashboard, since each deploy applies the file's settings.
+- `assets`: serves `dist/` under the `/guess-the-key` path (`base_path` needs
+  Wrangler 4.148.0 or later; `npx wrangler` uses the latest).
 
 | Workers Builds setting | Command |
 |---|---|
@@ -90,7 +96,7 @@ src/
     ui/theme.svelte.ts    Light/dark theme (follows the system until the user picks one)
   data/picks.json         Jonathan's picks
   assets/                 Images and fonts bundled by Vite (background photo, fonts/)
-wrangler.jsonc            Cloudflare Workers config (see Deploying)
+wrangler.jsonc            Cloudflare Workers config: routes and asset path (see Deploying)
 public/                   Copied as-is into the site: site icons (favicon.ico, PNGs,
                           site.webmanifest); the nav bar logo uses android-chrome-192x192.png
 ```

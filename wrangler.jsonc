@@ -1,9 +1,18 @@
-// Cloudflare Workers config: serves the built static site from dist/.
-// There's no Worker script, only static assets. See README.md, "Deploying".
+// Cloudflare Workers config: serves the built static site from dist/ at
+// kilreth.com/guess-the-key. There's no Worker script, only static assets.
+// See README.md, "Deploying".
 {
   "name": "guess-the-key",
   "compatibility_date": "2026-12-04",
+  // Takes these paths over from the kilreth.com Pages site. Two patterns, so the
+  // bare path matches without also catching e.g. /guess-the-keyboard.
+  "routes": [
+    { "pattern": "kilreth.com/guess-the-key", "zone_name": "kilreth.com" },
+    { "pattern": "kilreth.com/guess-the-key/*", "zone_name": "kilreth.com" }
+  ],
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    // Serves dist/ under /guess-the-key/ (needs Wrangler 4.148.0 or later).
+    "base_path": "/guess-the-key"
   }
 }
