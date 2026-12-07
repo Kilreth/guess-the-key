@@ -1,6 +1,7 @@
 <article class="card about">
   <p>
-    Hello, I'm Jonathan. I'm an engineer in my professional time and a music producer in my free time.<br />
+    Hello, I'm Jonathan. I'm an engineer in my professional time and a hobbyist music producer in my free
+    time.<br />
     This was an exercise in developing an app using an AI coding agent.<br />
     AI tools have gotten very good, and I think engineers need to be familiar with them.
   </p>
@@ -33,7 +34,7 @@
 
   <ol>
     <li>
-      I asked Claude for a proof-of-concept app to demonstrate analysing the key signature of a song from a
+      I asked Claude for a proof-of-concept app to demonstrate analysing the musical key of a song from a
       Deezer link.
     </li>
     <li>
@@ -46,26 +47,27 @@
     </li>
     <li>Claude built and tested the app in minutes. Incredibly, it worked on the first try.</li>
     <li>
-      I iterated with Claude to polish the app. This took several days. Highlights were the presentation of my
-      curated picks (album art in a scrolling row) and miscellaneous styling. I skimmed through the code changes
-      but didn't touch the code myself.
+      I iterated with Claude to polish the app. I spent several days on this. Highlights were:
+      <ul>
+        <li>Adding album art to the launch screen and during game</li>
+        <li>Presenting my curated picks in a scrolling row</li>
+        <li>Replaying songs in the results screen</li>
+        <li>Adding a wallpaper, which was a photo I took of my digital piano</li>
+        <li>Tweaking the styling on desktop and mobile</li>
+      </ul>
+      I skimmed through the code changes but didn't touch the code myself.
+    </li>
+    <li>
+      I tidied up the project for sharing online. I wrote about the app and my thoughts here, and made Claude
+      rewrite the documentation more neatly.
     </li>
   </ol>
-
-  <p>
-    I was keen for human touches from the beginning, which surfaced in the curated picks and a separate page to
-    write about the app.
-  </p>
-
-  <p>
-    The wallpaper is a photo I took of my digital piano, and the game icon was drawn by me.
-  </p>
 
   <h2>Final thoughts</h2>
 
   <p>
     I was impressed by how smoothly this app came together. I felt more like a project lead than an engineer.<br />
-    This was also incredible given I'm not a web developer. I'd like to study the final project.<br />
+    This was also incredible given I'm not a web developer. I'll be studying the app to better understand it.<br />
     Nonetheless, it took many iterations before I was ready to publish it.
   </p>
 
@@ -100,12 +102,26 @@
     padding-left: 1.5rem;
   }
 
-  li + li {
+  ol > li + li {
     margin-top: 0.6rem;
   }
 
-  li::marker {
+  ol > li::marker {
     color: var(--accent-strong);
     font-weight: 700;
+  }
+
+  /* A bulleted list inside a numbered step */
+  ul {
+    margin: 0.4rem 0 0.5rem;
+    padding-left: 1.25rem;
+  }
+
+  ul > li + li {
+    margin-top: 0.2rem;
+  }
+
+  ul > li::marker {
+    color: var(--accent-strong);
   }
 </style>
