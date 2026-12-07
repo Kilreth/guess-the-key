@@ -117,8 +117,9 @@ The nav bar has a Play tab (the game) and an About tab (Jonathan's write-up).
 - The site title in the nav bar returns to step 1 from anywhere, immediately abandoning any
   game in progress (score discarded) but keeping the link and toggles. On portrait phones
   (640px wide and under) only the logo shows, and it does the same.
-- The last nav item links to kilreth.com as an outlined accent pill with an external-link
-  arrow, behind a thin divider. At 560px wide and under it shrinks to the arrow alone.
+- The last nav item, "My website", links to Jonathan's site, kilreth.com, as an outlined
+  accent pill with an external-link arrow, behind a thin divider. At 560px wide and under
+  it shrinks to the arrow alone.
 - Beside the link box's label, a "Browse Deezer" pill opens deezer.com/en/channels/explore
   so players can find music and copy its link back.
 - Jonathan's picks are one sideways-scrolling row (arrow buttons for mouse users), so the

@@ -261,7 +261,7 @@ button:disabled {
 }
 
 /*
- * Links that leave the app (e.g. kilreth.com, Browse Deezer): an accent-outlined
+ * Links that leave the app (e.g. My website, Browse Deezer): an accent-outlined
  * pill with ExternalLinkIcon, filled in on hover. Padding and size are set where used.
  */
 .pill-link {

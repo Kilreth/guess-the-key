@@ -23,8 +23,8 @@
       </ul>
       <ThemeToggle />
       <!-- Leaves the app for Jonathan's website, so it's styled apart from the tabs -->
-      <a class="exit pill-link" href="https://kilreth.com" target="_blank" aria-label="kilreth.com (opens in a new tab)" title="Go to kilreth.com">
-        <span class="exit-label">kilreth.com</span>
+      <a class="exit pill-link" href="https://kilreth.com" target="_blank" aria-label="My website, kilreth.com (opens in a new tab)" title="Go to kilreth.com">
+        <span class="exit-label">My website</span>
         <ExternalLinkIcon />
       </a>
     </div>

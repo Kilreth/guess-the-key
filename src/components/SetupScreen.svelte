@@ -115,7 +115,7 @@
     margin: 0 0 0.6rem;
   }
 
-  /* Leaves the app, so it's a .pill-link like the nav bar's kilreth.com link */
+  /* Leaves the app, so it's a .pill-link like the nav bar's "My website" link */
   .browse {
     gap: 0.4rem;
     padding: 0.35rem 0.9rem;
