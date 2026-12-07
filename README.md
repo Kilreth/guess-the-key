@@ -1,3 +1,10 @@
+This was an exercise in developing an app using an AI coding agent.
+
+I wrote about the experience myself [on this page](https://kilreth.com/guess-the-key/#/about).
+Please feel free to read it.
+
+The below text was written by Claude.
+
 # Guess the Key
 
 **Play it at [kilreth.com/guess-the-key](https://kilreth.com/guess-the-key).**
