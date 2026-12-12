@@ -10,14 +10,14 @@
 
   <p>
     The musical key of each song is determined using the
-    <a href="https://mtg.github.io/essentia.js/" target="_blank"><i>essentia.js</i></a> library, which analyses
-    the song preview you hear from Deezer.<br />
+    <a href="https://mtg.github.io/essentia.js/" target="_blank">essentia.js</a> library, which analyses the song
+    preview you hear from Deezer.<br />
     Accuracy isn't perfect, especially when a song has multiple keys or uses chords outside of key.<br />
     The game runs entirely in your browser, with no other backend than Deezer.
   </p>
 
   <p>
-    In accordance with <i>essentia.js</i>'s
+    In accordance with essentia.js's
     <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank">AGPL-3.0 license</a>, this game
     falls under the same license, and its source code is available
     <a href="https://github.com/Kilreth/guess-the-key" target="_blank">here</a>.
@@ -30,9 +30,13 @@
     and it heavily limits logins for small apps.
   </p>
 
-  <h2>Writing the app</h2>
+  <h2>Developing the app</h2>
 
   <ol>
+    <li>
+      I pitched my original idea of a Spotify key guessing game to Claude. Claude explained that Spotify's API
+      lacked the features I needed, and introduced me to Deezer and essentia.js.
+    </li>
     <li>
       I asked Claude for a proof-of-concept app to demonstrate analysing the musical key of a song from a
       Deezer link.
@@ -67,7 +71,8 @@
 
   <p>
     I was impressed by how smoothly this app came together. I felt more like a project lead than an engineer.<br />
-    This was also incredible given I'm not a web developer. I'll be studying the app to better understand it.<br />
+    This was also incredible given I'm not an experienced web developer. I'll be studying the app to better
+    understand it.<br />
     Nonetheless, it took many iterations before I was ready to publish it.
   </p>
 
